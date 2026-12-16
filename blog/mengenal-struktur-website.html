@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mengenal Struktur Website | Blog WebKita</title>
+  <meta name="description" content="Bagaimana halaman, folder, dan tautan membentuk sebuah website, dari berkas index.html sampai pembagian aset.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <div class="artikel-shell">
+        <nav aria-label="Breadcrumb" class="breadcrumb-wk mb-3"><a href="../blog.html">Blog</a> / <span>Dasar Web</span></nav>
+        <span class="tag-kategori">Dasar Web</span>
+        <h1 class="mt-3">Mengenal Struktur Website</h1>
+        <p class="mb-0 meta">16 Desember 2026 &bull; 2 menit baca</p>
+      
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="artikel-body">
+
+<p>Sebuah website bukan satu berkas besar, melainkan kumpulan berkas yang saling terhubung. Memahami strukturnya membantu Anda menata proyek agar rapi dan mudah dikembangkan.</p>
+
+<h2>Struktur sebuah halaman</h2>
+<p>Setiap halaman HTML memiliki dua bagian utama: <code>&lt;head&gt;</code> yang berisi metadata (judul, charset, viewport, tautan CSS) dan <code>&lt;body&gt;</code> yang berisi konten yang terlihat. Di dalam <code>&lt;body&gt;</code>, pola yang umum dipakai adalah:</p>
+<pre><code>&lt;body&gt;
+  &lt;header&gt; logo dan judul &lt;/header&gt;
+  &lt;nav&gt; menu navigasi &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;section&gt; isi utama &lt;/section&gt;
+    &lt;aside&gt; informasi tambahan &lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt; hak cipta &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+<h2>Struktur folder proyek</h2>
+<p>Pisahkan berkas berdasarkan jenisnya. Contoh struktur sederhana:</p>
+<pre><code>proyek-saya/
+|-- index.html
+|-- tentang.html
+|-- css/
+|   |-- style.css
+|-- js/
+|   |-- main.js
+|-- img/
+    |-- logo.svg</code></pre>
+<p>Berkas <code>index.html</code> adalah nama yang umum dipakai untuk halaman utama sebuah folder; server web biasanya menampilkannya otomatis saat alamat folder dibuka.</p>
+
+<h2>Menghubungkan halaman dengan tautan</h2>
+<p>Halaman-halaman dihubungkan lewat elemen <code>&lt;a href&gt;</code>. Ada tiga bentuk tujuan yang umum:</p>
+<ul>
+  <li><strong>Relatif</strong>: <code>tentang.html</code> atau <code>../index.html</code> (menuju berkas lain di proyek yang sama).</li>
+  <li><strong>Absolut</strong>: <code>https://developer.mozilla.org</code> (menuju situs lain).</li>
+  <li><strong>Anchor</strong>: <code>#kontak</code> (menuju bagian tertentu di halaman yang sama).</li>
+</ul>
+
+<h2>Multi-Page Application dan Single-Page Application</h2>
+<p>Pada <strong>Multi-Page Application (MPA)</strong>, tiap halaman utama adalah berkas HTML tersendiri, dan berpindah halaman berarti memuat dokumen baru. Pada <strong>Single-Page Application (SPA)</strong>, satu dokumen dimuat sekali dan konten diganti dengan JavaScript. Website WebKita ini memakai pendekatan MPA: sederhana, mudah dipahami pemula, dan cukup dihosting sebagai berkas statis.</p>
+
+<h2>Website statis dan dinamis</h2>
+<p>Website <strong>statis</strong> menyajikan berkas yang sama kepada semua pengunjung. Website <strong>dinamis</strong> menghasilkan konten berdasarkan data atau pengguna, biasanya dengan bantuan server dan basis data. Halaman statis tetap bisa interaktif dengan JavaScript, misalnya pencarian dan filter yang berjalan di browser.</p>
+
+<div class="callout"><strong>Latihan:</strong> buat folder proyek dengan tiga halaman (<code>index.html</code>, <code>tentang.html</code>, <code>kontak.html</code>) dan satu berkas CSS bersama, lalu hubungkan ketiganya dengan menu navigasi.</div>
+
+        </article>
+        <div class="artikel-shell"><div class="nav-materi">
+          <a href="kesalahan-umum-belajar-pemrograman-web.html"><span class="arah">&larr; Artikel sebelumnya</span><span class="judul">Kesalahan Umum Saat Belajar Pemrograman Web</span></a>
+          <a class="next" href="dasar-dasar-pengembangan-website.html"><span class="arah">Artikel berikutnya &rarr;</span><span class="judul">Dasar-Dasar Pengembangan Website: dari Ide hingga Online</span></a>
+        </div>
+        <p class="mt-4"><a href="../blog.html" class="btn-wk-outline"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Kembali ke daftar artikel</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

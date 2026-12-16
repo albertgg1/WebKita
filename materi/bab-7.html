@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 7 — Praktik Proyek Web Sederhana | Materi WebKita</title>
+  <meta name="description" content="Bab ini menerapkan materi sebelumnya lewat tiga studi kasus: halaman profil perusahaan, blog sederhana, dan portofolio online, ditambah tips mengembangkan website dengan cepat.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <div class="container materi-layout">
+      <div class="d-lg-none mb-3">
+        <button class="btn-wk-outline w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMateri" aria-controls="sidebarMateri"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Daftar Bab &amp; Cari Materi</button>
+      </div>
+      <div class="row g-4">
+        <aside class="col-lg-3" aria-label="Navigasi materi">
+          <div class="offcanvas-lg offcanvas-start sidebar-sticky" tabindex="-1" id="sidebarMateri" aria-labelledby="sidebarMateriLabel">
+            <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="sidebarMateriLabel">Navigasi Materi</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMateri" aria-label="Tutup"></button></div>
+            <div class="offcanvas-body d-block"><div class="sidebar-card">
+              <label for="cariMateri" class="visually-hidden">Cari materi</label>
+              <div class="search-box"><span class="search-icon"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" id="cariMateri" class="form-control form-control-sm" placeholder="Cari bab atau subbab..." autocomplete="off" data-materi-search data-target="hasilCariMateri" style="padding-left:2.2rem"></div>
+              <ul id="hasilCariMateri" class="search-results" hidden aria-live="polite"></ul>
+              <div class="sidebar-title">Daftar Bab</div>
+              <a class="bab-link" href="index.html">Ringkasan Materi</a>
+          <a class="bab-link" href="bab-1.html">Bab 1 — Pengenalan Pemrograman Web</a>
+          <a class="bab-link" href="bab-2.html">Bab 2 — HTML5: Struktur Dasar Web</a>
+          <a class="bab-link" href="bab-3.html">Bab 3 — CSS dan CSS Frameworks</a>
+          <a class="bab-link" href="bab-4.html">Bab 4 — JavaScript Modern</a>
+          <a class="bab-link" href="bab-5.html">Bab 5 — Interaktivitas dan Validasi Form</a>
+          <a class="bab-link" href="bab-6.html">Bab 6 — Integrasi HTML, CSS, dan JavaScript</a>
+          <a class="bab-link active" aria-current="page" href="bab-7.html">Bab 7 — Praktik Proyek Web Sederhana</a>
+            <ul class="sub-list"><li><a href="#sub-7-1">7.1 Studi Kasus: Website Profil Perusahaan</a></li><li><a href="#sub-7-2">7.2 Studi Kasus: Blog Sederhana</a></li><li><a href="#sub-7-3">7.3 Studi Kasus: Portofolio Online</a></li><li><a href="#sub-7-4">7.4 Tips dan Trik Mengembangkan Website Cepat</a></li></ul>
+          <a class="bab-link" href="bab-8.html">Bab 8 — Penutup</a>
+            </div></div>
+          </div>
+        </aside>
+        <article class="col-lg-9 materi-content">
+          <div class="materi-header-box animasi-muncul">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <nav aria-label="Breadcrumb" class="breadcrumb-wk"><a href="index.html">Materi</a> / <span>Bab 7</span></nav>
+              <span class="tag-kategori">Studi Kasus &bull; 4 Subbab</span>
+            </div>
+            <div class="d-flex align-items-baseline gap-3 mb-2">
+              <span class="bab-num-xl" aria-hidden="true">07</span>
+              <h1 class="mb-0">Bab 7 — Praktik Proyek Web Sederhana</h1>
+            </div>
+            <p class="text-muted-wk mb-3">Bab ini menerapkan materi sebelumnya lewat tiga studi kasus: halaman profil perusahaan, blog sederhana, dan portofolio online, ditambah tips mengembangkan website dengan cepat.</p>
+            <div class="bab-progress mb-1" aria-hidden="true"><span style="width: 87.5%"></span></div>
+            <div class="d-flex justify-content-between small text-muted-wk"><span>Progres Kurikulum: Bab 7 dari 8</span><span>87.5%</span></div>
+          </div>
+
+          <section class="subbab" id="sub-7-1">
+            <h2>7.1 Studi Kasus: Website Profil Perusahaan</h2>
+            <div class="penjelasan"><p>Studi kasus pertama (project UTS WebKita) adalah halaman profil fiktif PT Nusantara Digital yang dibangun dengan komponen Bootstrap: navbar berlogo WebKita, grid dua kolom, kartu layanan, video profil, dan grid tim tiga kolom. Kelas col-12 col-md-4 menampilkan anggota tim satu per baris pada ponsel dan tiga per baris pada layar sedang ke atas. Foto anggota dimuat dari folder img dan menampilkan inisial nama selama foto belum tersedia.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div class="row g-4 text-center"&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="rounded-circle ..."&gt;
+      &lt;span&gt;AA&lt;/span&gt;
+      &lt;img src="img/tim-aizhia-azwan.jpg" onerror="this.remove()"&gt;
+    &lt;/div&gt;
+    &lt;strong&gt;Aizhia Azwan&lt;/strong&gt;&lt;br&gt;&lt;small&gt;Direktur&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;!-- dua anggota lain dengan struktur yang sama --&gt;
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><div style="display:flex; gap:12px; text-align:center;">
+  <div style="flex:1;"><div style="width:70px;height:70px;border-radius:50%;background:#DBEAFE;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#1D4ED8;">AA</div><strong>Aizhia Azwan</strong><br><small>Direktur</small></div>
+  <div style="flex:1;"><div style="width:70px;height:70px;border-radius:50%;background:#E5E7EB;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#1D4ED8;">AC</div><strong>Albert Cristian Dani</strong><br><small>Lead Developer</small></div>
+  <div style="flex:1;"><div style="width:70px;height:70px;border-radius:50%;background:#BFDBFE;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#1F2937;">DF</div><strong>Defandra Falerio Putra</strong><br><small>UI/UX Designer</small></div>
+</div>
+<p style="margin-bottom:0;"><i>Tampilan disederhanakan. Pada proyek makalah, kartu dibuat dengan Bootstrap.</i></p></div>
+          </section>
+
+          <section class="subbab" id="sub-7-2">
+            <h2>7.2 Studi Kasus: Blog Sederhana</h2>
+            <div class="penjelasan"><p>Studi kasus kedua (project UTS WebKita) adalah blog dengan Tailwind CSS dan JavaScript. Data artikel disimpan pada array objek lalu ditampilkan dengan map dan template literal. Pengguna dapat mencari berdasarkan judul dan menyaring berdasarkan kategori, dan setiap perubahan membangun ulang daftar kartu. Bandingkan dengan halaman <a href="../blog.html">Blog WebKita</a> ini.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;input type="text" placeholder="Cari artikel..."
+  oninput="document.querySelectorAll('#listBlog li').forEach(li =&gt; {
+    li.style.display = li.textContent.toLowerCase()
+      .includes(this.value.toLowerCase()) ? '' : 'none';
+  })"&gt;
+&lt;ul id="listBlog"&gt;
+  &lt;li&gt;Belajar CSS Grid&lt;/li&gt;
+  &lt;li&gt;Pengenalan JavaScript&lt;/li&gt;
+  &lt;li&gt;Tips HTML5 Semantik&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><input type="text" placeholder="Cari artikel..."
+  oninput="document.querySelectorAll('#listBlog li').forEach(li => {
+    li.style.display = li.textContent.toLowerCase()
+      .includes(this.value.toLowerCase()) ? '' : 'none';
+  })">
+<ul id="listBlog">
+  <li>Belajar CSS Grid</li>
+  <li>Pengenalan JavaScript</li>
+  <li>Tips HTML5 Semantik</li>
+</ul></div>
+          </section>
+
+          <section class="subbab" id="sub-7-3">
+            <h2>7.3 Studi Kasus: Portofolio Online</h2>
+            <div class="penjelasan"><p>Studi kasus ketiga (project UTS WebKita) adalah portofolio kelompok yang menampilkan tiga anggota tim dan galeri proyek berfoto yang dapat disaring menurut jenis dan membuka jendela modal berisi foto dan detail. Penanganan klik pada kartu memakai event delegation: satu pendengar pada kontainer #grid mencari kartu terdekat dengan closest. Modal dapat ditutup melalui tombol, klik pada latar, atau tombol Escape. Bandingkan dengan halaman <a href="../portofolio.html">Portofolio WebKita</a> ini.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div style="display:flex; gap:8px;"
+     onclick="const k = event.target.closest('[data-id]');
+              if (k) alert('Detail proyek ' + k.dataset.id)"&gt;
+  &lt;div data-id="1" style="padding:12px; background:#DBEAFE; cursor:pointer;"&gt;Proyek 1&lt;/div&gt;
+  &lt;div data-id="2" style="padding:12px; background:#E5E7EB; cursor:pointer;"&gt;Proyek 2&lt;/div&gt;
+  &lt;div data-id="3" style="padding:12px; background:#BFDBFE; cursor:pointer;"&gt;Proyek 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><div style="display:flex; gap:8px;"
+     onclick="const k = event.target.closest('[data-id]');
+              if (k) alert('Detail proyek ' + k.dataset.id)">
+  <div data-id="1" style="padding:12px; background:#DBEAFE; cursor:pointer;">Proyek 1</div>
+  <div data-id="2" style="padding:12px; background:#E5E7EB; cursor:pointer;">Proyek 2</div>
+  <div data-id="3" style="padding:12px; background:#BFDBFE; cursor:pointer;">Proyek 3</div>
+</div></div>
+          </section>
+
+          <section class="subbab" id="sub-7-4">
+            <h2>7.4 Tips dan Trik Mengembangkan Website Cepat</h2>
+            <div class="penjelasan"><p>Beberapa tips agar pengembangan lebih cepat dan kode tetap bermutu: mulai dari HTML semantik, gunakan satu framework CSS per proyek, buat variabel CSS untuk warna dan jarak yang sering dipakai, dan simpan data dalam array atau objek.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;ol&gt;
+  &lt;li&gt;Mulailah dari HTML semantik, baru tambahkan gaya dan skrip.&lt;/li&gt;
+  &lt;li&gt;Gunakan satu framework CSS per proyek.&lt;/li&gt;
+  &lt;li&gt;Buat variabel CSS untuk warna dan jarak.&lt;/li&gt;
+  &lt;li&gt;Simpan data dalam array atau objek.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><ol>
+  <li>Mulailah dari HTML semantik, baru tambahkan gaya dan skrip.</li>
+  <li>Gunakan satu framework CSS per proyek.</li>
+  <li>Buat variabel CSS untuk warna dan jarak.</li>
+  <li>Simpan data dalam array atau objek.</li>
+</ol></div>
+          </section>
+
+          <div class="nav-materi" aria-label="Navigasi antarbab">
+            <a href="bab-6.html"><span class="arah">&larr; Materi sebelumnya</span><span class="judul">Bab 6 — Integrasi HTML, CSS, dan JavaScript</span></a>
+            <a class="next" href="bab-8.html"><span class="arah">Materi selanjutnya &rarr;</span><span class="judul">Bab 8 — Penutup</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/materi-index.js"></script>
+  <script src="../assets/js/materi.js"></script>
+</body>
+</html>

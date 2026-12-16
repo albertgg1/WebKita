@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox vs Grid: Kapan Memakai Apa? | Blog WebKita</title>
+  <meta name="description" content="Flexbox untuk tata letak satu dimensi, Grid untuk dua dimensi. Kenali perbedaannya dan cara menggabungkan keduanya.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <div class="artikel-shell">
+        <nav aria-label="Breadcrumb" class="breadcrumb-wk mb-3"><a href="../blog.html">Blog</a> / <span>CSS</span></nav>
+        <span class="tag-kategori">CSS</span>
+        <h1 class="mt-3">Flexbox vs Grid: Kapan Memakai Apa?</h1>
+        <p class="mb-0 meta">16 Desember 2026 &bull; 2 menit baca</p>
+      
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="artikel-body">
+
+<p>CSS modern menyediakan dua sistem tata letak yang kuat: <strong>Flexbox</strong> dan <strong>CSS Grid</strong>. Keduanya menggantikan teknik lama berbasis <code>float</code> dan tabel. Pertanyaannya: kapan memakai yang mana?</p>
+
+<h2>Flexbox: satu dimensi</h2>
+<p>Flexbox menata elemen dalam <em>satu arah</em> pada satu waktu, baik baris maupun kolom. Cocok untuk navbar, deretan tombol, atau kartu yang harus sejajar. Properti seperti <code>justify-content</code> mengatur perataan sumbu utama, <code>align-items</code> mengatur perataan sumbu silang, dan <code>flex-wrap: wrap</code> membiarkan elemen turun ke baris baru bila ruang tidak cukup.</p>
+<pre><code>.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}</code></pre>
+
+<h2>Grid: dua dimensi</h2>
+<p>CSS Grid mengatur baris <em>dan</em> kolom sekaligus. Cocok untuk tata letak halaman, galeri, atau kumpulan kartu dengan kolom seragam. Satuan <code>fr</code> (<em>fraction</em>) membagi ruang tersisa secara proporsional tanpa perlu menghitung persentase secara manual.</p>
+<pre><code>.galeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</code></pre>
+
+<h2>Perbandingan</h2>
+<table>
+  <thead><tr><th>Aspek</th><th>Flexbox</th><th>Grid</th></tr></thead>
+  <tbody>
+    <tr><td>Dimensi</td><td>Satu (baris atau kolom)</td><td>Dua (baris dan kolom)</td></tr>
+    <tr><td>Pendekatan</td><td>Berbasis konten</td><td>Berbasis tata letak</td></tr>
+    <tr><td>Cocok untuk</td><td>Navbar, toolbar, perataan elemen</td><td>Tata letak halaman, galeri, dashboard</td></tr>
+  </tbody>
+</table>
+
+<h2>Responsif tanpa media query berlebihan</h2>
+<p>Grid dapat menyesuaikan jumlah kolom otomatis:</p>
+<pre><code>.kartu-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}</code></pre>
+
+<h2>Menggabungkan keduanya</h2>
+<p>Keduanya tidak saling meniadakan. Pola umum: gunakan Grid untuk kerangka halaman, lalu Flexbox untuk mengatur isi di dalam setiap bagian (misalnya menata ikon dan teks di dalam kartu).</p>
+
+<div class="callout"><strong>Aturan praktis:</strong> jika Anda menata item di sepanjang <em>satu garis</em>, mulai dari Flexbox. Jika Anda memikirkan <em>baris dan kolom</em> sekaligus, gunakan Grid.</div>
+
+<p>Latihan lengkapnya ada di <a href="../materi/bab-3.html#sub-3-4">Bab 3, subbab 3.4</a>.</p>
+
+        </article>
+        <div class="artikel-shell"><div class="nav-materi">
+          <a href="dasar-dasar-pengembangan-website.html"><span class="arah">&larr; Artikel sebelumnya</span><span class="judul">Dasar-Dasar Pengembangan Website: dari Ide hingga Online</span></a>
+          <a class="next" href="dom-dan-event-javascript.html"><span class="arah">Artikel berikutnya &rarr;</span><span class="judul">DOM dan Event: Dasar Interaksi di JavaScript</span></a>
+        </div>
+        <p class="mt-4"><a href="../blog.html" class="btn-wk-outline"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Kembali ke daftar artikel</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

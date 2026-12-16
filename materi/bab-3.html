@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3 — CSS dan CSS Frameworks | Materi WebKita</title>
+  <meta name="description" content="Bab ini mempelajari CSS untuk mengatur tampilan: cara menerapkan CSS, selektor, box model, tata letak Flexbox dan Grid, warna dan tipografi, animasi, lalu pengenalan framework Bootstrap dan Tailwind CSS.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <div class="container materi-layout">
+      <div class="d-lg-none mb-3">
+        <button class="btn-wk-outline w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMateri" aria-controls="sidebarMateri"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Daftar Bab &amp; Cari Materi</button>
+      </div>
+      <div class="row g-4">
+        <aside class="col-lg-3" aria-label="Navigasi materi">
+          <div class="offcanvas-lg offcanvas-start sidebar-sticky" tabindex="-1" id="sidebarMateri" aria-labelledby="sidebarMateriLabel">
+            <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="sidebarMateriLabel">Navigasi Materi</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMateri" aria-label="Tutup"></button></div>
+            <div class="offcanvas-body d-block"><div class="sidebar-card">
+              <label for="cariMateri" class="visually-hidden">Cari materi</label>
+              <div class="search-box"><span class="search-icon"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" id="cariMateri" class="form-control form-control-sm" placeholder="Cari bab atau subbab..." autocomplete="off" data-materi-search data-target="hasilCariMateri" style="padding-left:2.2rem"></div>
+              <ul id="hasilCariMateri" class="search-results" hidden aria-live="polite"></ul>
+              <div class="sidebar-title">Daftar Bab</div>
+              <a class="bab-link" href="index.html">Ringkasan Materi</a>
+          <a class="bab-link" href="bab-1.html">Bab 1 — Pengenalan Pemrograman Web</a>
+          <a class="bab-link" href="bab-2.html">Bab 2 — HTML5: Struktur Dasar Web</a>
+          <a class="bab-link active" aria-current="page" href="bab-3.html">Bab 3 — CSS dan CSS Frameworks</a>
+            <ul class="sub-list"><li><a href="#sub-3-1">3.1 Pengenalan CSS</a></li><li><a href="#sub-3-2">3.2 Selektor, Properti, dan Nilai CSS</a></li><li><a href="#sub-3-3">3.3 Box Model, Margin, Padding, dan Border</a></li><li><a href="#sub-3-4">3.4 Layout dengan Flexbox dan Grid</a></li><li><a href="#sub-3-5">3.5 Warna, Typography, dan Background</a></li><li><a href="#sub-3-6">3.6 Animasi dan Transisi CSS</a></li><li><a href="#sub-3-7">3.7 Pengenalan CSS Frameworks</a></li><li><a href="#sub-3-8">3.8 Bootstrap: Komponen dan Grid System</a></li><li><a href="#sub-3-9">3.9 Tailwind CSS: Utility-First CSS</a></li></ul>
+          <a class="bab-link" href="bab-4.html">Bab 4 — JavaScript Modern</a>
+          <a class="bab-link" href="bab-5.html">Bab 5 — Interaktivitas dan Validasi Form</a>
+          <a class="bab-link" href="bab-6.html">Bab 6 — Integrasi HTML, CSS, dan JavaScript</a>
+          <a class="bab-link" href="bab-7.html">Bab 7 — Praktik Proyek Web Sederhana</a>
+          <a class="bab-link" href="bab-8.html">Bab 8 — Penutup</a>
+            </div></div>
+          </div>
+        </aside>
+        <article class="col-lg-9 materi-content">
+          <div class="materi-header-box animasi-muncul">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <nav aria-label="Breadcrumb" class="breadcrumb-wk"><a href="index.html">Materi</a> / <span>Bab 3</span></nav>
+              <span class="tag-kategori">Visual & Layout &bull; 9 Subbab</span>
+            </div>
+            <div class="d-flex align-items-baseline gap-3 mb-2">
+              <span class="bab-num-xl" aria-hidden="true">03</span>
+              <h1 class="mb-0">Bab 3 — CSS dan CSS Frameworks</h1>
+            </div>
+            <p class="text-muted-wk mb-3">Bab ini mempelajari CSS untuk mengatur tampilan: cara menerapkan CSS, selektor, box model, tata letak Flexbox dan Grid, warna dan tipografi, animasi, lalu pengenalan framework Bootstrap dan Tailwind CSS.</p>
+            <div class="bab-progress mb-1" aria-hidden="true"><span style="width: 37.5%"></span></div>
+            <div class="d-flex justify-content-between small text-muted-wk"><span>Progres Kurikulum: Bab 3 dari 8</span><span>37.5%</span></div>
+          </div>
+
+          <section class="subbab" id="sub-3-1">
+            <h2>3.1 Pengenalan CSS</h2>
+            <div class="penjelasan"><p>CSS (Cascading Style Sheets) mengatur warna, ukuran, jarak, tata letak, hingga animasi elemen HTML. Ada tiga cara menerapkannya: inline (atribut style), internal (elemen style), dan eksternal (berkas .css lewat link). Cara eksternal paling dianjurkan karena dapat dipakai banyak halaman dan di-cache browser.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;!-- Inline --&gt;
+&lt;p style="color: blue;"&gt;Teks berwarna biru&lt;/p&gt;
+
+&lt;!-- Internal --&gt;
+&lt;style&gt; p { color: blue; } &lt;/style&gt;
+
+&lt;!-- Eksternal --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><p style="color: #2563EB;">Teks berwarna biru (inline CSS)</p></div>
+          </section>
+
+          <section class="subbab" id="sub-3-2">
+            <h2>3.2 Selektor, Properti, dan Nilai CSS</h2>
+            <div class="penjelasan"><p>Aturan CSS terdiri atas selektor yang menentukan elemen target dan blok deklarasi berisi pasangan properti dan nilai. Jika aturan bertabrakan, browser memilih berdasarkan spesifisitas dan urutan: selektor ID lebih kuat dari kelas, dan kelas lebih kuat dari selektor elemen.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>#beranda { padding: 80px 0; }          /* selektor ID */
+nav a:hover { text-decoration: none; }  /* pseudo-class */
+ul &gt; li { margin-bottom: 4px; }         /* anak langsung */</code></pre>
+          <div class="blok-label">Catatan</div>
+          <div class="demo-catatan">Aturan CSS ini diterapkan pada elemen di halaman. Penerapannya terlihat pada contoh subbab berikutnya.</div>
+          </section>
+
+          <section class="subbab" id="sub-3-3">
+            <h2>3.3 Box Model, Margin, Padding, dan Border</h2>
+            <div class="penjelasan"><p>Setiap elemen dipandang sebagai kotak: content, padding (ruang dalam), border (garis tepi), dan margin (ruang luar). Deklarasi box-sizing: border-box membuat lebar mencakup padding dan border, dan dipakai di hampir semua proyek modern.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div style="box-sizing: border-box;
+            width: 250px;
+            padding: 15px;
+            border: 3px solid #1D4ED8;
+            margin: 10px;"&gt;
+  Content + padding + border + margin
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><div style="box-sizing: border-box;
+            width: 250px;
+            padding: 15px;
+            border: 3px solid #1D4ED8;
+            margin: 10px;">
+  Content + padding + border + margin
+</div></div>
+          </section>
+
+          <section class="subbab" id="sub-3-4">
+            <h2>3.4 Layout dengan Flexbox dan Grid</h2>
+            <div class="penjelasan"><p>Flexbox dirancang untuk tata letak satu dimensi (baris atau kolom) dengan display: flex, justify-content, align-items, dan gap. CSS Grid untuk tata letak dua dimensi lewat grid-template-columns dan satuan fr. Keduanya menggantikan cara lama berbasis float dan tabel.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div style="display: flex; gap: 8px;"&gt;
+  &lt;div style="flex: 1; background: #DBEAFE; padding: 10px;"&gt;Flex 1&lt;/div&gt;
+  &lt;div style="flex: 1; background: #E5E7EB; padding: 10px;"&gt;Flex 2&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 8px;"&gt;
+  &lt;div style="background: #BFDBFE; padding: 10px;"&gt;Grid 1fr&lt;/div&gt;
+  &lt;div style="background: #E0E7FF; padding: 10px;"&gt;Grid 2fr&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><div style="display: flex; gap: 8px;">
+  <div style="flex: 1; background: #DBEAFE; padding: 10px;">Flex 1</div>
+  <div style="flex: 1; background: #E5E7EB; padding: 10px;">Flex 2</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 8px;">
+  <div style="background: #BFDBFE; padding: 10px;">Grid 1fr</div>
+  <div style="background: #E0E7FF; padding: 10px;">Grid 2fr</div>
+</div></div>
+          </section>
+
+          <section class="subbab" id="sub-3-5">
+            <h2>3.5 Warna, Typography, dan Background</h2>
+            <div class="penjelasan"><p>Warna dapat ditulis dengan nama, heksadesimal, rgb(), atau hsl(). Untuk keterbacaan, gunakan font stack, line-height sekitar 1,5, dan satuan relatif seperti rem. Latar dapat berupa warna, gambar, atau gradien (linear-gradient), dan variabel CSS memusatkan nilai tema di satu tempat.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div style="background: linear-gradient(90deg, #1D4ED8, #2563EB);
+            color: #ffffff; padding: 16px;
+            font-family: Georgia, serif; line-height: 1.5;"&gt;
+  Latar gradien dengan font serif
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><div style="background: linear-gradient(90deg, #1D4ED8, #2563EB);
+            color: #ffffff; padding: 16px;
+            font-family: Georgia, serif; line-height: 1.5;">
+  Latar gradien dengan font serif
+</div></div>
+          </section>
+
+          <section class="subbab" id="sub-3-6">
+            <h2>3.6 Animasi dan Transisi CSS</h2>
+            <div class="penjelasan"><p>transition menghaluskan perubahan nilai properti, misalnya saat kursor diarahkan ke tombol. animation dengan aturan @keyframes membuat rangkaian perubahan yang kompleks dan berulang. Untuk performa terbaik, animasikan transform dan opacity, dan hormati pengguna dengan prefers-reduced-motion.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;style&gt;
+.kotak-anim { width: 50px; height: 50px; background: #2563EB;
+              animation: geser 2s infinite alternate; }
+@keyframes geser {
+  from { transform: translateX(0); }
+  to   { transform: translateX(150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kotak-anim { animation: none; }
+}
+&lt;/style&gt;
+&lt;div class="kotak-anim"&gt;&lt;/div&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><style>
+.kotak-anim { width: 50px; height: 50px; background: #2563EB;
+              animation: geser 2s infinite alternate; }
+@keyframes geser {
+  from { transform: translateX(0); }
+  to   { transform: translateX(150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kotak-anim { animation: none; }
+}
+</style>
+<div class="kotak-anim"></div></div>
+          </section>
+
+          <section class="subbab" id="sub-3-7">
+            <h2>3.7 Pengenalan CSS Frameworks</h2>
+            <div class="penjelasan"><p>CSS framework adalah kumpulan kelas dan komponen siap pakai yang mempercepat pembuatan antarmuka dan menjaga konsistensi. Bootstrap menyediakan komponen jadi seperti navbar, card, dan modal, sedangkan Tailwind CSS menyediakan kelas utilitas kecil yang dirangkai langsung di HTML.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;!-- Bootstrap: berbasis komponen --&gt;
+&lt;button class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+
+&lt;!-- Tailwind: utility-first --&gt;
+&lt;button class="px-4 py-2 rounded-lg bg-blue-600 text-white"&gt;Simpan&lt;/button&gt;</code></pre>
+          <div class="blok-label">Catatan</div>
+          <div class="demo-catatan">Hasilnya tampil bila berkas Bootstrap atau Tailwind dimuat. Website WebKita ini memakai Bootstrap 5 yang dipasang lokal.</div>
+          </section>
+
+          <section class="subbab" id="sub-3-8">
+            <h2>3.8 Bootstrap: Komponen dan Grid System</h2>
+            <div class="penjelasan"><p>Bootstrap memakai grid 12 kolom dengan lima breakpoint: sm, md, lg, xl, dan xxl. Kelas col-12 col-md-4 berarti elemen memenuhi lebar penuh di ponsel dan sepertiga lebar di layar sedang ke atas. Bootstrap 5 tidak lagi bergantung pada jQuery.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div class="row"&gt;
+  &lt;div class="col-12 col-md-4"&gt;Kolom 1&lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;Kolom 2&lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;Kolom 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="blok-label">Catatan</div>
+          <div class="demo-catatan">Grid ini bekerja bila Bootstrap dimuat. Pada WebKita, Bootstrap 5 dipasang lokal dari folder assets/vendor.</div>
+          </section>
+
+          <section class="subbab" id="sub-3-9">
+            <h2>3.9 Tailwind CSS: Utility-First CSS</h2>
+            <div class="penjelasan"><p>Pada Tailwind, tampilan dibentuk dengan merangkai kelas utilitas seperti px-4, rounded-lg, dan bg-slate-50. Awalan breakpoint (sm:, md:, lg:) dan keadaan (hover:, focus:) membuat desain responsif cukup ditulis di HTML. Proses build memindai berkas lalu menghasilkan CSS yang hanya berisi kelas yang dipakai.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;div class="px-4 py-2 rounded-lg bg-slate-50 hover:bg-slate-100
+            md:px-8"&gt;
+  Kartu dengan kelas utilitas Tailwind
+&lt;/div&gt;
+
+/* package.json */
+"build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css"</code></pre>
+          <div class="blok-label">Catatan</div>
+          <div class="demo-catatan">Kelas Tailwind berlaku setelah CSS dibangun lewat perintah build (dipakai pada project UTS WebKita; website ini sendiri memakai Bootstrap 5 dan CSS kustom).</div>
+          </section>
+
+          <div class="nav-materi" aria-label="Navigasi antarbab">
+            <a href="bab-2.html"><span class="arah">&larr; Materi sebelumnya</span><span class="judul">Bab 2 — HTML5: Struktur Dasar Web</span></a>
+            <a class="next" href="bab-4.html"><span class="arah">Materi selanjutnya &rarr;</span><span class="judul">Bab 4 — JavaScript Modern</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/materi-index.js"></script>
+  <script src="../assets/js/materi.js"></script>
+</body>
+</html>

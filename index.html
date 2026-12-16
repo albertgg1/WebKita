@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebKita — Hybrid Learning &amp; Portfolio Platform</title>
+  <meta name="description" content="WebKita: platform pembelajaran Pemrograman Web yang menggabungkan materi terstruktur, eksplorasi teknologi, dan karya digital dalam satu ruang.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="assets/img/logo-webkita.png">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <!-- ==================== HERO & 3-PANEL DASHBOARD ==================== -->
+    <section class="hero">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-metrics-wrap">
+          <!-- Side Architectural Metrics (Desktop) -->
+          <div class="hero-side-stats is-left animasi-muncul" aria-hidden="true">
+            <div>
+              <div class="side-metric-num">8 Bab</div>
+              <div class="side-metric-label">Kurikulum Terstruktur</div>
+            </div>
+            <div>
+              <div class="side-metric-num">100%</div>
+              <div class="side-metric-label">Hands-On &amp; Interaktif</div>
+            </div>
+          </div>
+
+          <div class="hero-side-stats is-right animasi-muncul" aria-hidden="true">
+            <div>
+              <div class="side-metric-num">44+</div>
+              <div class="side-metric-label">Subbab &amp; Live Demo</div>
+            </div>
+            <div>
+              <div class="side-metric-num">MPA</div>
+              <div class="side-metric-label">HTML5 • CSS3 • ES6+</div>
+            </div>
+          </div>
+
+          <!-- Center Editorial Headline -->
+          <div class="hero-stage animasi-muncul">
+            <span class="badge-wk"><span class="pulse-dot" aria-hidden="true"></span> Hybrid Learning &amp; Portfolio Platform</span>
+            <h1 class="hero-headline">
+              Belajar <span class="accent-italic">lebih dalam.</span><br>
+              <span class="d-lg-inline-block">Bangun sesuatu yang luar biasa.</span>
+            </h1>
+            <p class="hero-sub">Platform pembelajaran Pemrograman Web yang menggabungkan materi terstruktur, eksplorasi teknologi, dan karya digital dalam satu ruang.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
+              <a href="materi/index.html" class="btn-wk">Jelajahi Materi <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="tentang.html" class="btn-wk-outline">Kenali WebKita</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating 3-Panel Visual Dashboard (Pure HTML & CSS) -->
+        <div class="wk-dashboard-showcase animasi-muncul" aria-label="Visualisasi aktivitas pembelajaran WebKita">
+          <div class="wk-dash-grid">
+            <!-- Panel 1: Daftar Materi Pembelajaran -->
+            <div class="dash-panel panel-left">
+              <div>
+                <div class="dash-head">
+                  <span class="dash-title">Materi Pembelajaran</span>
+                  <span class="dash-pill">8 Bab</span>
+                </div>
+                <div class="dash-module-list">
+                  <a href="materi/bab-1.html" class="dash-module-item">
+                    <span class="dash-mod-left">
+                      <span class="dash-mod-avatar">01</span>
+                      <span class="dash-mod-name">fondasi: pengenalan web</span>
+                    </span>
+                    <span class="dash-status is-lime">Siap</span>
+                  </a>
+                  <a href="materi/bab-2.html" class="dash-module-item">
+                    <span class="dash-mod-left">
+                      <span class="dash-mod-avatar">02</span>
+                      <span class="dash-mod-name">html5: struktur semantik</span>
+                    </span>
+                    <span class="dash-status is-ready">8 Subbab</span>
+                  </a>
+                  <a href="materi/bab-3.html" class="dash-module-item">
+                    <span class="dash-mod-left">
+                      <span class="dash-mod-avatar">03</span>
+                      <span class="dash-mod-name">css3: flexbox, grid &amp; ui</span>
+                    </span>
+                    <span class="dash-status is-soft">9 Subbab</span>
+                  </a>
+                  <a href="materi/bab-4.html" class="dash-module-item">
+                    <span class="dash-mod-left">
+                      <span class="dash-mod-avatar">04</span>
+                      <span class="dash-mod-name">es6+: dom &amp; event modern</span>
+                    </span>
+                    <span class="dash-status is-soft">8 Subbab</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Statistik Perkembangan Belajar -->
+            <div class="dash-panel panel-center">
+              <div class="dash-head">
+                <span class="dash-title">Indeks Kurikulum</span>
+                <span class="dash-pill">Live Demo Aktif</span>
+              </div>
+              <div class="dash-score-row">
+                <div>
+                  <span class="dash-big-score">44</span>
+                  <span class="dash-score-unit">/ 44 subbab terintegrasi</span>
+                </div>
+              </div>
+              <div class="dash-chart-box" aria-hidden="true">
+                <svg class="dash-chart-svg" viewBox="0 0 320 115" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#C6FF36" stop-opacity="0.38"/>
+                      <stop offset="100%" stop-color="#C6FF36" stop-opacity="0.0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,92 L45,78 L90,84 L135,58 L180,66 L225,38 L270,44 L320,14 L320,115 L0,115 Z" fill="url(#chartFill)"/>
+                  <path d="M0,92 L45,78 L90,84 L135,58 L180,66 L225,38 L270,44 L320,14" fill="none" stroke="#C6FF36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="225" cy="38" r="4" fill="#080908" stroke="#C6FF36" stroke-width="2.5"/>
+                  <circle cx="320" cy="14" r="4.5" fill="#C6FF36"/>
+                </svg>
+                <div class="dash-chart-axis">
+                  <span>Bab 1</span><span>Bab 3</span><span>Bab 5</span><span>Bab 7</span><span>Bab 8</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Roadmap Pembelajaran -->
+            <div class="dash-panel panel-right">
+              <div>
+                <div class="dash-head">
+                  <span class="dash-title">Roadmap Pembelajaran</span>
+                  <span class="dash-pill">4 Fase</span>
+                </div>
+                <div class="dash-timeline" aria-hidden="true">
+                  <div class="dash-time-cols">
+                    <span>FASE 01</span><span>FASE 02</span><span>FASE 03</span><span>FASE 04</span>
+                  </div>
+                  <div class="dash-tracks">
+                    <div class="dash-track-row">
+                      <span class="dash-bar muted" style="width:42%">Pengenalan &amp; HTML5</span>
+                      <span class="dash-bar lime" style="width:36%">CSS &amp; Layout</span>
+                    </div>
+                    <div class="dash-track-row">
+                      <span class="dash-bar muted" style="width:20%">Setup</span>
+                      <span class="dash-bar lime" style="width:52%">JavaScript ES6+ &amp; DOM</span>
+                    </div>
+                    <div class="dash-track-row">
+                      <span class="dash-bar muted" style="width:34%">Struktur</span>
+                      <span class="dash-bar glow" style="width:44%">Validasi &amp; Integrasi</span>
+                    </div>
+                    <div class="dash-track-row">
+                      <span class="dash-bar muted" style="width:52%">Eksplorasi Modul</span>
+                      <span class="dash-bar lime" style="width:46%">Proyek Portofolio</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STATISTICS SECTION ==================== -->
+    <section class="section" aria-label="Statistik WebKita">
+      <div class="container">
+        <div class="stats-band reveal">
+          <div class="row g-0">
+            <div class="col-6 col-md-3 stat-col">
+              <div class="stat">
+                <div class="angka-wrap"><span class="angka" data-target="8">8</span></div>
+                <div class="label">Bab Pembelajaran</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 stat-col">
+              <div class="stat">
+                <div class="angka-wrap"><span class="angka" data-target="44">44</span></div>
+                <div class="label">Subbab Materi</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 stat-col">
+              <div class="stat">
+                <div class="angka-wrap"><span class="angka" data-target="7">7</span></div>
+                <div class="label">Artikel Edukasi</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 stat-col">
+              <div class="stat">
+                <div class="angka-wrap"><span class="angka" data-target="6">6</span><span class="angka-plus">+</span></div>
+                <div class="label">Karya Portofolio</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TIGA FONDASI FRONT-END ==================== -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-4 mb-5 reveal">
+          <div class="col-lg-7">
+            <span class="section-kicker">Arsitektur Kurikulum</span>
+            <h2 class="section-title mb-0">Tiga Fondasi <span class="serif-italic">Front-End</span> Modern</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-sub mb-0">Setiap antarmuka digital berkelas dunia dibangun di atas tiga pilar teknologi inti yang saling melengkapi secara presisi.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="tag-kategori mb-3">01 / Struktur</span>
+                <h3 class="h5 mt-2">HTML5 Semantik</h3>
+                <p class="mb-0 text-muted-wk">Struktur dokumen yang rapi, bermakna, ramah mesin pencari, dan menjunjung standar aksesibilitas lintas perangkat.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                </div>
+                <span class="tag-kategori mb-3">02 / Estetika</span>
+                <h3 class="h5 mt-2">CSS3 &amp; Frameworks</h3>
+                <p class="mb-0 text-muted-wk">Tata letak responsif dengan Flexbox, CSS Grid, sistem tipografi modern, serta pengenalan Bootstrap 5 dan Tailwind CSS.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <span class="tag-kategori mb-3">03 / Interaksi</span>
+                <h3 class="h5 mt-2">JavaScript Modern</h3>
+                <p class="mb-0 text-muted-wk">Logika interaktif di sisi klien melalui manipulasi DOM, event handling, validasi formulir, dan sintaks ES6+.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PREVIEW MATERI PEMBELAJARAN ==================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+          <div>
+            <span class="section-kicker">Kurikulum Inti</span>
+            <h2 class="section-title mb-1">Preview Materi <span class="serif-italic">Pembelajaran</span></h2>
+            <p class="section-sub mb-0">8 bab dan 44 subbab lengkap dengan penjelasan konseptual, contoh kode, dan simulasi hasil.</p>
+          </div>
+          <a href="materi/index.html" class="btn-wk-outline">Lihat semua 8 bab <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="materi/bab-1.html">
+                <div class="card-body-wk">
+                  <div class="bab-card-top">
+                    <span class="bab-num-xl">01</span>
+                    <span class="tag-kategori">Fondasi</span>
+                  </div>
+                  <h3 class="h5">Pengenalan Pemrograman Web</h3>
+                  <p class="small text-muted-wk mb-2">Evolusi WWW, arsitektur statis vs dinamis, dan ekosistem perangkat kerja developer.</p>
+                  <div class="bab-progress" aria-hidden="true"><span style="width: 56%"></span></div>
+                  <div class="meta">5 subbab &bull; Buka modul &rarr;</div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="materi/bab-2.html">
+                <div class="card-body-wk">
+                  <div class="bab-card-top">
+                    <span class="bab-num-xl">02</span>
+                    <span class="tag-kategori">HTML5</span>
+                  </div>
+                  <h3 class="h5">HTML5: Struktur Dasar Web</h3>
+                  <p class="small text-muted-wk mb-2">Elemen, formulir, tabel, multimedia lokal, hingga elemen semantik dan aksesibilitas.</p>
+                  <div class="bab-progress" aria-hidden="true"><span style="width: 88%"></span></div>
+                  <div class="meta">8 subbab &bull; Buka modul &rarr;</div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="materi/bab-3.html">
+                <div class="card-body-wk">
+                  <div class="bab-card-top">
+                    <span class="bab-num-xl">03</span>
+                    <span class="tag-kategori">CSS3</span>
+                  </div>
+                  <h3 class="h5">CSS dan CSS Frameworks</h3>
+                  <p class="small text-muted-wk mb-2">Selektor, Box Model, Flexbox, Grid, animasi, serta Bootstrap 5 dan Tailwind CSS.</p>
+                  <div class="bab-progress" aria-hidden="true"><span style="width: 100%"></span></div>
+                  <div class="meta">9 subbab &bull; Buka modul &rarr;</div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="materi/bab-4.html">
+                <div class="card-body-wk">
+                  <div class="bab-card-top">
+                    <span class="bab-num-xl">04</span>
+                    <span class="tag-kategori">ES6+</span>
+                  </div>
+                  <h3 class="h5">JavaScript Modern</h3>
+                  <p class="small text-muted-wk mb-2">Variabel, fungsi, manipulasi DOM, event handling, fitur ES6+, dan modularisasi kode.</p>
+                  <div class="bab-progress" aria-hidden="true"><span style="width: 88%"></span></div>
+                  <div class="meta">8 subbab &bull; Buka modul &rarr;</div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARTIKEL EDUKASI TERBARU ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+          <div>
+            <span class="section-kicker">Publikasi Editorial</span>
+            <h2 class="section-title mb-1">Artikel &amp; Wawasan <span class="serif-italic">Teknologi</span></h2>
+            <p class="section-sub mb-0">Bacaan terkurasi untuk memperdalam intuisi teknis Anda di luar modul praktikum.</p>
+          </div>
+          <a href="blog.html" class="btn-wk-outline">Semua 7 artikel <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="blog/perbedaan-html-css-javascript.html">
+                <div class="cover cover-dasar"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Dasar Web</span>
+                  <h3 class="h5 mt-3">Perbedaan HTML, CSS, dan JavaScript</h3>
+                  <p class="text-muted-wk small">Tiga teknologi inti front-end punya tugas berbeda: HTML untuk struktur, CSS untuk tampilan, dan JavaScript untuk perilaku.</p>
+                  <div class="meta">16 Desember 2026 &bull; 2 menit baca</div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="blog/kesalahan-umum-belajar-pemrograman-web.html">
+                <div class="cover cover-tips"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Tips Belajar</span>
+                  <h3 class="h5 mt-3">Kesalahan Umum Saat Belajar Pemrograman Web</h3>
+                  <p class="text-muted-wk small">Delapan kebiasaan yang sering menghambat pemula, lengkap dengan cara memperbaikinya secara sistematis.</p>
+                  <div class="meta">16 Desember 2026 &bull; 2 menit baca</div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="blog/flexbox-vs-grid.html">
+                <div class="cover cover-css"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">CSS</span>
+                  <h3 class="h5 mt-3">Flexbox vs Grid: Kapan Memakai Apa?</h3>
+                  <p class="text-muted-wk small">Flexbox untuk tata letak satu dimensi, Grid untuk dua dimensi. Kenali perbedaannya dan pola penggabungannya.</p>
+                  <div class="meta">16 Desember 2026 &bull; 2 menit baca</div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOWCASE PORTOFOLIO ==================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 reveal">
+          <div>
+            <span class="section-kicker">Showcase Digital</span>
+            <h2 class="section-title mb-1">Karya &amp; Eksplorasi <span class="serif-italic">Portofolio</span></h2>
+            <p class="section-sub mb-0">Ekosistem project WebKita beserta eksplorasi antarmuka web tim pengembang.</p>
+          </div>
+          <a href="portofolio.html" class="btn-wk-outline">Buka galeri karya <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="portofolio.html">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-3-landing-startup.jpg" alt="Tampilan Landing Page Startup" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">Landing Page Startup</h3>
+                  <p class="text-muted-wk small mb-3">Halaman pemasaran startup modern dengan komposisi visual berani dan tata letak responsif.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">HTML5</span><span class="tech-badge">Tailwind CSS</span><span class="tech-badge">Responsive</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="portofolio.html">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-1-toko-kopi.jpg" alt="Tampilan Toko Kopi Nusantara" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">Toko Kopi Nusantara</h3>
+                  <p class="text-muted-wk small mb-3">Website katalog kopi spesialti dengan interaksi keranjang belanja sederhana di browser.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="wk-card hoverable">
+              <a class="card-link" href="portofolio.html">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/sampul.jpg" alt="Tampilan WebKita — Hands-On Pemrograman Web 1" loading="lazy" width="1280" height="720">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Platform</span>
+                  <h3 class="h5 mt-3">WebKita — Hands-On Pemrograman Web 1</h3>
+                  <p class="text-muted-wk small mb-3">Fondasi platform pembelajaran hybrid yang menyatukan modul, blog, portofolio, dan simulasi form.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">Bootstrap 5</span><span class="tech-badge">CSS Custom</span><span class="tech-badge">ES6+</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-luxury reveal">
+          <span class="badge-wk mb-3"><span class="pulse-dot" aria-hidden="true"></span> Mulai Eksplorasi</span>
+          <h2 class="section-title mb-3">Siap membangun fondasi <span class="serif-italic">rekayasa web</span> Anda?</h2>
+          <p class="section-sub mx-auto mb-4">Mulai perjalanan dari Bab 1 secara bertahap atau uji simulasi validasi interaktif pada halaman registrasi demonstrasi.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="materi/bab-1.html" class="btn-wk">Mulai dari Bab 1 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="registrasi.html" class="btn-wk-outline">Simulasi Registrasi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="index.html">
+            <img src="assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi/index.html">Materi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="portofolio.html">Portofolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM dan Event: Dasar Interaksi di JavaScript | Blog WebKita</title>
+  <meta name="description" content="Cara JavaScript memilih elemen, mengubah isinya, dan merespons klik pengguna dengan addEventListener.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <div class="artikel-shell">
+        <nav aria-label="Breadcrumb" class="breadcrumb-wk mb-3"><a href="../blog.html">Blog</a> / <span>JavaScript</span></nav>
+        <span class="tag-kategori">JavaScript</span>
+        <h1 class="mt-3">DOM dan Event: Dasar Interaksi di JavaScript</h1>
+        <p class="mb-0 meta">16 Desember 2026 &bull; 2 menit baca</p>
+      
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="artikel-body">
+
+<p>Interaksi pada halaman web berjalan lewat dua konsep: <strong>DOM</strong> dan <strong>event</strong>. DOM adalah representasi halaman yang dapat diubah oleh JavaScript, sedangkan event adalah kejadian seperti klik, ketikan, atau pengiriman formulir.</p>
+
+<h2>Apa itu DOM?</h2>
+<p>Document Object Model (DOM) menyajikan dokumen HTML sebagai pohon objek. Setiap elemen adalah simpul yang bisa dibaca dan diubah oleh JavaScript.</p>
+
+<h2>Memilih elemen</h2>
+<pre><code>const judul = document.getElementById("judul");
+const tombol = document.querySelector(".tombol");
+const semuaKartu = document.querySelectorAll(".kartu");</code></pre>
+<p><code>querySelector</code> mengembalikan elemen pertama yang cocok, sedangkan <code>querySelectorAll</code> mengembalikan semua elemen yang cocok.</p>
+
+<h2>Mengubah isi dan tampilan</h2>
+<pre><code>judul.textContent = "Judul baru";
+judul.classList.add("aktif");
+judul.style.color = "#2563EB";</code></pre>
+<p>Gunakan <code>textContent</code> untuk menyisipkan teks. Hindari <code>innerHTML</code> untuk teks yang berasal dari pengguna, karena berisiko XSS (penyisipan skrip berbahaya).</p>
+
+<h2>Menangani event dengan addEventListener</h2>
+<pre><code>tombol.addEventListener("click", (event) =&gt; {
+  console.log("Tombol diklik", event.target);
+});</code></pre>
+<p>Satu elemen dapat memiliki beberapa pendengar untuk event yang sama, dan fungsi pendengar menerima <em>event object</em> berisi informasi seperti <code>target</code>, <code>type</code>, dan <code>key</code>.</p>
+
+<h2>Mencegah perilaku bawaan</h2>
+<p>Pada formulir, <code>event.preventDefault()</code> menghentikan pengiriman bawaan browser sehingga Anda dapat memvalidasi data terlebih dahulu:</p>
+<pre><code>form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  // periksa isian di sini
+});</code></pre>
+
+<h2>Event delegation</h2>
+<p>Jika ada banyak elemen anak, pasang satu pendengar di induknya, lalu periksa elemen yang diklik dengan <code>closest</code>:</p>
+<pre><code>daftar.addEventListener("click", (e) =&gt; {
+  const item = e.target.closest("li");
+  if (item) item.classList.toggle("selesai");
+});</code></pre>
+<p>Cara ini lebih efisien dan tetap bekerja untuk elemen yang ditambahkan belakangan.</p>
+
+<div class="callout"><strong>Dipakai di website ini:</strong> pencarian materi, filter artikel, dan validasi formulir Registrasi semuanya memakai pola di atas. Pelajari lebih lanjut di <a href="../materi/bab-4.html#sub-4-5">Bab 4, subbab 4.5</a> dan <a href="../materi/bab-4.html#sub-4-6">4.6</a>.</div>
+
+        </article>
+        <div class="artikel-shell"><div class="nav-materi">
+          <a href="flexbox-vs-grid.html"><span class="arah">&larr; Artikel sebelumnya</span><span class="judul">Flexbox vs Grid: Kapan Memakai Apa?</span></a>
+          <a class="next" href="html-semantik-dan-aksesibilitas.html"><span class="arah">Artikel berikutnya &rarr;</span><span class="judul">HTML Semantik dan Aksesibilitas Dasar</span></a>
+        </div>
+        <p class="mt-4"><a href="../blog.html" class="btn-wk-outline"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Kembali ke daftar artikel</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

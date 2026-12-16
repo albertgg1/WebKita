@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio — Showcase Karya &amp; Pengembang | WebKita</title>
+  <meta name="description" content="Galeri showcase project WebKita, karya pembelajaran web dan aplikasi, serta profil tim pengembang Kelompok 10.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="assets/img/logo-webkita.png">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <span class="page-eyebrow">Showcase Digital &amp; Kreator</span>
+        <h1>Karya &amp; <span class="serif-italic">Portofolio</span></h1>
+        <p class="mb-0">Kurasi project inti WebKita, eksplorasi aplikasi interaktif, desain visual, serta profil tim pengembang di baliknya.</p>
+      </div>
+    </section>
+
+    <section class="section" id="proyek">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-4 reveal">
+          <div class="col-lg-7">
+            <span class="section-kicker">Arsip Proyek</span>
+            <h2 class="section-title mb-1">Galeri <span class="serif-italic">Eksplorasi</span></h2>
+            <p class="section-sub mb-0">Klik kartu karya untuk meninjau pratinjau penuh dan rincian sumber pengembangan.</p>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2" role="group" aria-label="Filter jenis proyek">
+            <button type="button" class="chip active" data-filter="Semua" aria-pressed="true">Semua</button>
+            <button type="button" class="chip" data-filter="Web" aria-pressed="false">Web</button>
+            <button type="button" class="chip" data-filter="Aplikasi" aria-pressed="false">Aplikasi</button>
+            <button type="button" class="chip" data-filter="Desain" aria-pressed="false">Desain</button>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1" id="gridProyek">
+          <!-- Featured Wide Showcase Items -->
+          <div class="col-md-6 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="WebKita — Hybrid Learning &amp; Portfolio Platform" data-jenis="Web" data-deskripsi="Website yang sedang Anda buka: platform pembelajaran Pemrograman Web 1 dan portofolio berbasis Multi-Page Application, dengan materi 8 bab, blog artikel, pencarian, dan Light/Dark Mode."
+                data-foto="" data-sumber="Sumber: Project UAS Pemrograman Web 1" aria-label="Lihat detail WebKita — Hybrid Learning &amp; Portfolio Platform">
+                <div class="proyek-media">
+                  <div class="cover cover-dasar w-100 h-100"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span class="tag-kategori">Web</span>
+                    <span class="small text-muted-wk">Flagship Platform</span>
+                  </div>
+                  <h3 class="h4 mt-3">WebKita — Hybrid Learning &amp; Portfolio Platform</h3>
+                  <p class="text-muted-wk small mb-3">Website yang sedang Anda buka: platform pembelajaran Pemrograman Web 1 dan portofolio berbasis Multi-Page Application, dengan materi 8 bab, blog artikel, pencarian, dan Light/Dark Mode.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Bootstrap 5</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="WebKita — Hands-On Pemrograman Web 1" data-jenis="Web" data-deskripsi="Project UTS pendamping makalah yang memuat landing page, profil, blog, portofolio, dan formulir registrasi. Menjadi fondasi pengembangan WebKita."
+                data-foto="assets/img/sampul.jpg" data-sumber="Sumber: Project UTS Kelompok 10 (05TPLP024)" aria-label="Lihat detail WebKita — Hands-On Pemrograman Web 1">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/sampul.jpg" alt="Tampilan WebKita — Hands-On Pemrograman Web 1" loading="lazy" width="1280" height="720">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span class="tag-kategori">Web</span>
+                    <span class="small text-muted-wk">Foundation Release</span>
+                  </div>
+                  <h3 class="h4 mt-3">WebKita — Hands-On Pemrograman Web 1</h3>
+                  <p class="text-muted-wk small mb-3">Project UTS pendamping makalah yang memuat landing page, profil, blog, portofolio, dan formulir registrasi. Menjadi fondasi pengembangan WebKita.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">Bootstrap 5</span><span class="tech-badge">Tailwind CSS</span><span class="tech-badge">JavaScript</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <!-- Editorial 3-Column Agency Grid -->
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="e-Tutorial Web Programming" data-jenis="Web" data-deskripsi="Portal e-Tutorial berbasis MPA dengan 8 bab dan 44 subbab yang berisi penjelasan, contoh script, dan hasil program. Menjadi sumber materi pembelajaran WebKita."
+                data-foto="" data-sumber="Sumber: Tugas P19 Kelompok 10 (05TPLP024)" aria-label="Lihat detail e-Tutorial Web Programming">
+                <div class="proyek-media">
+                  <div class="cover cover-html w-100 h-100"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">e-Tutorial Web Programming</h3>
+                  <p class="text-muted-wk small mb-3">Portal e-Tutorial berbasis MPA dengan 8 bab dan 44 subbab yang berisi penjelasan, contoh script, dan hasil program.</p>
+                  <div class="mt-auto">
+                    <span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Toko Kopi Nusantara" data-jenis="Web" data-deskripsi="Website katalog kopi dengan keranjang sederhana."
+                data-foto="assets/img/proyek/proyek-1-toko-kopi.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Toko Kopi Nusantara">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-1-toko-kopi.jpg" alt="Tampilan Toko Kopi Nusantara" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">Toko Kopi Nusantara</h3>
+                  <p class="text-muted-wk small mb-3">Website katalog kopi dengan keranjang sederhana.</p>
+                  <div class="mt-auto"><span class="tech-badge">Katalog UI</span><span class="tech-badge">DOM Cart</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Aplikasi">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Aplikasi Catatan" data-jenis="Aplikasi" data-deskripsi="Catatan harian dengan penyimpanan LocalStorage."
+                data-foto="assets/img/proyek/proyek-2-aplikasi-catatan.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Aplikasi Catatan">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-2-aplikasi-catatan.jpg" alt="Tampilan Aplikasi Catatan" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Aplikasi</span>
+                  <h3 class="h5 mt-3">Aplikasi Catatan</h3>
+                  <p class="text-muted-wk small mb-3">Catatan harian dengan penyimpanan LocalStorage.</p>
+                  <div class="mt-auto"><span class="tech-badge">JavaScript</span><span class="tech-badge">LocalStorage</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Landing Page Startup" data-jenis="Web" data-deskripsi="Halaman pemasaran responsif berbasis Tailwind CSS."
+                data-foto="assets/img/proyek/proyek-3-landing-startup.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Landing Page Startup">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-3-landing-startup.jpg" alt="Tampilan Landing Page Startup" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">Landing Page Startup</h3>
+                  <p class="text-muted-wk small mb-3">Halaman pemasaran responsif berbasis Tailwind CSS.</p>
+                  <div class="mt-auto"><span class="tech-badge">Tailwind CSS</span><span class="tech-badge">Responsive</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Aplikasi">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Kalkulator Interaktif" data-jenis="Aplikasi" data-deskripsi="Kalkulator dasar dengan event handling JavaScript."
+                data-foto="assets/img/proyek/proyek-4-kalkulator.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Kalkulator Interaktif">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-4-kalkulator.jpg" alt="Tampilan Kalkulator Interaktif" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Aplikasi</span>
+                  <h3 class="h5 mt-3">Kalkulator Interaktif</h3>
+                  <p class="text-muted-wk small mb-3">Kalkulator dasar dengan event handling JavaScript.</p>
+                  <div class="mt-auto"><span class="tech-badge">Event Handling</span><span class="tech-badge">CSS Grid</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Desain">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Desain Poster Kampus" data-jenis="Desain" data-deskripsi="Poster acara kampus dengan tipografi modern."
+                data-foto="assets/img/proyek/proyek-5-poster-kampus.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Desain Poster Kampus">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-5-poster-kampus.jpg" alt="Tampilan Desain Poster Kampus" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Desain</span>
+                  <h3 class="h5 mt-3">Desain Poster Kampus</h3>
+                  <p class="text-muted-wk small mb-3">Poster acara kampus dengan tipografi modern.</p>
+                  <div class="mt-auto"><span class="tech-badge">Visual Identity</span><span class="tech-badge">Typography</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 proyek-item reveal" data-jenis="Web">
+            <article class="wk-card hoverable">
+              <a href="#modalProyek" role="button" class="proyek-btn" data-bs-toggle="modal" data-bs-target="#modalProyek"
+                data-nama="Galeri Wisata" data-jenis="Web" data-deskripsi="Galeri foto responsif dengan CSS Grid."
+                data-foto="assets/img/proyek/proyek-6-galeri-wisata.jpg" data-sumber="Sumber: Data portofolio project UTS WebKita (gambar berupa tampilan/mockup)" aria-label="Lihat detail Galeri Wisata">
+                <div class="proyek-media">
+                  <img class="proyek-img" src="assets/img/proyek/proyek-6-galeri-wisata.jpg" alt="Tampilan Galeri Wisata" loading="lazy" width="800" height="450">
+                  <span class="proyek-overlay-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                </div>
+                <div class="card-body-wk">
+                  <span class="tag-kategori">Web</span>
+                  <h3 class="h5 mt-3">Galeri Wisata</h3>
+                  <p class="text-muted-wk small mb-3">Galeri foto responsif dengan CSS Grid.</p>
+                  <div class="mt-auto"><span class="tech-badge">CSS Grid</span><span class="tech-badge">Gallery Layout</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pengembang">
+      <div class="container">
+        <div class="mb-5 text-center reveal">
+          <span class="section-kicker">Tim Kreatif</span>
+          <h2 class="section-title">Profil <span class="serif-italic">Pengembang</span></h2>
+          <p class="section-sub mx-auto">Kelompok 10, Kelas 05TPLP024, Program Studi Teknik Informatika.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">AA</span>
+                  <img src="assets/img/tim/aizhia-azwan.jpg" alt="Foto Aizhia Azwan"></div>
+                <span class="team-role-pill">Direktur</span>
+                <h3 class="h5 mb-1">Aizhia Azwan</h3>
+                <p class="mb-2 text-muted-wk small">Direktur</p>
+                <p class="small mb-0 text-muted-wk">Mahasiswa Teknik Informatika, Kelas 05TPLP024 &mdash; Kelompok 10.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">AC</span>
+                  <img src="assets/img/tim/albert-cristian-dani.jpg" alt="Foto Albert Cristian Dani"></div>
+                <span class="team-role-pill">Lead Developer</span>
+                <h3 class="h5 mb-1">Albert Cristian Dani</h3>
+                <p class="mb-2 text-muted-wk small">Lead Developer</p>
+                <p class="small mb-0 text-muted-wk">Mahasiswa Teknik Informatika, Kelas 05TPLP024 &mdash; Kelompok 10.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">DF</span>
+                  <img src="assets/img/tim/defandra-falerio-putra.jpg" alt="Foto Defandra Falerio Putra"></div>
+                <span class="team-role-pill">UI/UX Designer</span>
+                <h3 class="h5 mb-1">Defandra Falerio Putra</h3>
+                <p class="mb-2 text-muted-wk small">UI/UX Designer</p>
+                <p class="small mb-0 text-muted-wk">Mahasiswa Teknik Informatika, Kelas 05TPLP024 &mdash; Kelompok 10.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="modalProyek" tabindex="-1" aria-labelledby="mJudul" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="mJudul">Detail proyek</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div id="mFotoWrap"></div>
+            <span class="tag-kategori" id="mJenis"></span>
+            <p class="mt-3 mb-2" id="mIsi"></p>
+            <p class="small text-muted-wk mb-0" id="mSumber"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-wk" data-bs-dismiss="modal">Tutup Pratinjau</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="index.html">
+            <img src="assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi/index.html">Materi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="portofolio.html">Portofolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portofolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrasi — Simulasi Validasi Interaktif | WebKita</title>
+  <meta name="description" content="Formulir registrasi demonstrasi WebKita untuk mempraktikkan validasi input sisi klien menggunakan JavaScript.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="assets/img/logo-webkita.png">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta active" aria-current="page" href="registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <span class="page-eyebrow">Simulasi Client-Side Validation</span>
+        <h1>Formulir <span class="serif-italic">Registrasi</span></h1>
+        <p class="mb-0">Demonstrasi interaktif penerapan validasi input formulir secara real-time di sisi browser menggunakan JavaScript Vanilla.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert-demo p-3 px-4 mb-4" role="note">
+          <strong>Formulir demonstrasi.</strong> Halaman ini bukan pendaftaran akun sungguhan. Data yang Anda ketik hanya divalidasi di memori browser, tidak dikirim ke server, dan tidak disimpan di mana pun.
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7 animasi-muncul">
+            <div class="wk-card">
+              <div class="card-body-wk p-4 p-md-5">
+                <span class="tag-kategori mb-2">Interactive Sandbox</span>
+                <h2 class="h4 mt-2 mb-4">Simulasi Pendaftaran Peserta</h2>
+
+                <form id="formRegistrasi" novalidate autocomplete="off">
+                  <div class="mb-3" data-field="nama">
+                    <label for="nama" class="form-label">Nama lengkap <span class="text-lime" aria-hidden="true">*</span></label>
+                    <input type="text" id="nama" name="nama" class="form-control" placeholder="Contoh: Nama Lengkap Anda" aria-describedby="err-nama" required>
+                    <div class="field-error" id="err-nama" role="alert"></div>
+                  </div>
+
+                  <div class="mb-3" data-field="email">
+                    <label for="email" class="form-label">Alamat email <span class="text-lime" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" aria-describedby="err-email" required>
+                    <div class="field-error" id="err-email" role="alert"></div>
+                  </div>
+
+                  <div class="mb-3" data-field="nim">
+                    <label for="nim" class="form-label">NIM <span class="text-muted-wk fw-normal">(opsional, khusus mahasiswa)</span></label>
+                    <input type="text" id="nim" name="nim" class="form-control" inputmode="numeric" placeholder="9–12 digit angka" aria-describedby="err-nim">
+                    <div class="field-error" id="err-nim" role="alert"></div>
+                  </div>
+
+                  <div class="mb-3" data-field="topik">
+                    <label for="topik" class="form-label">Topik yang ingin dipelajari <span class="text-lime" aria-hidden="true">*</span></label>
+                    <select id="topik" name="topik" class="form-select" aria-describedby="err-topik" required>
+                      <option value="">-- Pilih topik modul --</option>
+                      <option value="Bab 1 — Pengenalan Pemrograman Web">Bab 1 — Pengenalan Pemrograman Web</option>
+                      <option value="Bab 2 — HTML5: Struktur Dasar Web">Bab 2 — HTML5: Struktur Dasar Web</option>
+                      <option value="Bab 3 — CSS dan CSS Frameworks">Bab 3 — CSS dan CSS Frameworks</option>
+                      <option value="Bab 4 — JavaScript Modern">Bab 4 — JavaScript Modern</option>
+                      <option value="Bab 5 — Interaktivitas dan Validasi Form">Bab 5 — Interaktivitas dan Validasi Form</option>
+                      <option value="Bab 6 — Integrasi HTML, CSS, dan JavaScript">Bab 6 — Integrasi HTML, CSS, dan JavaScript</option>
+                      <option value="Bab 7 — Praktik Proyek Web Sederhana">Bab 7 — Praktik Proyek Web Sederhana</option>
+                      <option value="Bab 8 — Penutup">Bab 8 — Penutup</option>
+                    </select>
+                    <div class="field-error" id="err-topik" role="alert"></div>
+                  </div>
+
+                  <fieldset class="mb-3" data-field="level">
+                    <legend class="form-label fs-6">Tingkat pengalaman <span class="text-lime" aria-hidden="true">*</span></legend>
+                    <div class="d-flex flex-wrap gap-3 pt-1">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="level" id="lv1" value="Pemula">
+                        <label class="form-check-label" for="lv1">Pemula</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="level" id="lv2" value="Menengah">
+                        <label class="form-check-label" for="lv2">Menengah</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="level" id="lv3" value="Mahir">
+                        <label class="form-check-label" for="lv3">Mahir</label>
+                      </div>
+                    </div>
+                    <div class="field-error" id="err-level" role="alert"></div>
+                  </fieldset>
+
+                  <div class="mb-4 pt-1" data-field="setuju">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="setuju" name="setuju" aria-describedby="err-setuju">
+                      <label class="form-check-label small" for="setuju">Saya memahami bahwa ini hanya formulir demonstrasi dan data tidak disimpan. <span class="text-lime" aria-hidden="true">*</span></label>
+                    </div>
+                    <div class="field-error" id="err-setuju" role="alert"></div>
+                  </div>
+
+                  <button type="submit" class="btn-wk w-100">Kirim Simulasi Registrasi <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                  <div id="hasilRegistrasi" class="alert-sukses p-3 mt-3 d-none" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 animasi-muncul">
+            <div class="wk-card mb-4">
+              <div class="card-body-wk p-4">
+                <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <h2 class="h5 mb-3">Arsitektur Validasi</h2>
+                <ul class="mb-0 ps-3 text-muted-wk small d-flex flex-column gap-2">
+                  <li>Validasi dieksekusi menggunakan ekspresi reguler (RegExp) dan event listener di browser Anda.</li>
+                  <li>Nama diverifikasi menggunakan pola huruf Unicode (tanpa angka/simbol), minimal 3 karakter.</li>
+                  <li>Format email serta digit NIM (9–12 angka opsional) diperiksa seketika sebelum pengiriman.</li>
+                  <li>Privasi terjaga penuh: tanpa pengiriman jaringan, tanpa cookie, dan tanpa penyimpanan localStorage.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="wk-card">
+              <div class="card-body-wk p-4">
+                <span class="tag-kategori mb-2">Rujukan Materi</span>
+                <h3 class="h6 mt-2">Ingin mempelajari kode di balik halaman ini?</h3>
+                <p class="small text-muted-wk mb-3">Teknik pembacaan DOM formulir, pencegahan reload dengan <code>preventDefault()</code>, dan umpan balik pesan kesalahan dibahas tuntas pada Bab 5.</p>
+                <a href="materi/bab-5.html" class="btn-wk-outline w-100">Pelajari Bab 5: Validasi Form &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="index.html">
+            <img src="assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi/index.html">Materi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="portofolio.html">Portofolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/registrasi.js"></script>
+</body>
+</html>

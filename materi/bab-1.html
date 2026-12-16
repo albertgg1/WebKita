@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 1 — Pengenalan Pemrograman Web | Materi WebKita</title>
+  <meta name="description" content="Bab ini memperkenalkan dunia pemrograman web: apa itu pemrograman web, bagaimana web berkembang, peran HTML, CSS, dan JavaScript, perbedaan website statis dan dinamis, serta perangkat yang dibutuhkan untuk mulai belajar.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/img/logo-webkita.png">
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="../materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link" href="../tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="../registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <div class="container materi-layout">
+      <div class="d-lg-none mb-3">
+        <button class="btn-wk-outline w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMateri" aria-controls="sidebarMateri"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Daftar Bab &amp; Cari Materi</button>
+      </div>
+      <div class="row g-4">
+        <aside class="col-lg-3" aria-label="Navigasi materi">
+          <div class="offcanvas-lg offcanvas-start sidebar-sticky" tabindex="-1" id="sidebarMateri" aria-labelledby="sidebarMateriLabel">
+            <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="sidebarMateriLabel">Navigasi Materi</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMateri" aria-label="Tutup"></button></div>
+            <div class="offcanvas-body d-block"><div class="sidebar-card">
+              <label for="cariMateri" class="visually-hidden">Cari materi</label>
+              <div class="search-box"><span class="search-icon"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" id="cariMateri" class="form-control form-control-sm" placeholder="Cari bab atau subbab..." autocomplete="off" data-materi-search data-target="hasilCariMateri" style="padding-left:2.2rem"></div>
+              <ul id="hasilCariMateri" class="search-results" hidden aria-live="polite"></ul>
+              <div class="sidebar-title">Daftar Bab</div>
+              <a class="bab-link" href="index.html">Ringkasan Materi</a>
+          <a class="bab-link active" aria-current="page" href="bab-1.html">Bab 1 — Pengenalan Pemrograman Web</a>
+            <ul class="sub-list"><li><a href="#sub-1-1">1.1 Apa itu Pemrograman Web?</a></li><li><a href="#sub-1-2">1.2 Sejarah dan Evolusi Web</a></li><li><a href="#sub-1-3">1.3 Komponen Dasar Web: HTML, CSS, dan JavaScript</a></li><li><a href="#sub-1-4">1.4 Jenis-jenis Website (Statis vs Dinamis)</a></li><li><a href="#sub-1-5">1.5 Tools dan Lingkungan Pengembangan Web</a></li></ul>
+          <a class="bab-link" href="bab-2.html">Bab 2 — HTML5: Struktur Dasar Web</a>
+          <a class="bab-link" href="bab-3.html">Bab 3 — CSS dan CSS Frameworks</a>
+          <a class="bab-link" href="bab-4.html">Bab 4 — JavaScript Modern</a>
+          <a class="bab-link" href="bab-5.html">Bab 5 — Interaktivitas dan Validasi Form</a>
+          <a class="bab-link" href="bab-6.html">Bab 6 — Integrasi HTML, CSS, dan JavaScript</a>
+          <a class="bab-link" href="bab-7.html">Bab 7 — Praktik Proyek Web Sederhana</a>
+          <a class="bab-link" href="bab-8.html">Bab 8 — Penutup</a>
+            </div></div>
+          </div>
+        </aside>
+        <article class="col-lg-9 materi-content">
+          <div class="materi-header-box animasi-muncul">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <nav aria-label="Breadcrumb" class="breadcrumb-wk"><a href="index.html">Materi</a> / <span>Bab 1</span></nav>
+              <span class="tag-kategori">Fondasi Web &bull; 5 Subbab</span>
+            </div>
+            <div class="d-flex align-items-baseline gap-3 mb-2">
+              <span class="bab-num-xl" aria-hidden="true">01</span>
+              <h1 class="mb-0">Bab 1 — Pengenalan Pemrograman Web</h1>
+            </div>
+            <p class="text-muted-wk mb-3">Bab ini memperkenalkan dunia pemrograman web: apa itu pemrograman web, bagaimana web berkembang, peran HTML, CSS, dan JavaScript, perbedaan website statis dan dinamis, serta perangkat yang dibutuhkan untuk mulai belajar.</p>
+            <div class="bab-progress mb-1" aria-hidden="true"><span style="width: 12.5%"></span></div>
+            <div class="d-flex justify-content-between small text-muted-wk"><span>Progres Kurikulum: Bab 1 dari 8</span><span>12.5%</span></div>
+          </div>
+
+          <section class="subbab" id="sub-1-1">
+            <h2>1.1 Apa itu Pemrograman Web?</h2>
+            <div class="penjelasan"><p>Pemrograman web adalah proses merancang, menulis, menguji, dan memelihara program yang berjalan di jaringan internet dan diakses lewat browser. Pengembangan web dibagi menjadi front-end (bagian yang dilihat pengguna, dibangun dengan HTML, CSS, dan JavaScript) dan back-end (bagian di server).</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;Ini halaman web pertama saya.&lt;/p&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><h1>Hello World</h1>
+<p>Ini halaman web pertama saya.</p></div>
+          </section>
+
+          <section class="subbab" id="sub-1-2">
+            <h2>1.2 Sejarah dan Evolusi Web</h2>
+            <div class="penjelasan"><p>World Wide Web diusulkan Tim Berners-Lee di CERN pada 1989 dan situs pertamanya terbit pada 1991. HTML berkembang hingga HTML5 yang menjadi rekomendasi W3C pada 2014, sedangkan JavaScript lahir pada 1995 dan mendapat pembaruan besar lewat ES6 pada 2015.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Periode&lt;/th&gt;&lt;th&gt;Tonggak Penting&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1989 - 1991&lt;/td&gt;&lt;td&gt;Usulan WWW, situs web pertama&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1995 - 1999&lt;/td&gt;&lt;td&gt;HTML 2.0 sampai 4.01, lahirnya JavaScript dan CSS&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;2009 - 2014&lt;/td&gt;&lt;td&gt;ES5, HTML5 menjadi rekomendasi W3C&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;2015 - sekarang&lt;/td&gt;&lt;td&gt;ES6+, Flexbox dan Grid, Bootstrap 5, Tailwind CSS&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><table border="1">
+  <tr><th>Periode</th><th>Tonggak Penting</th></tr>
+  <tr><td>1989 - 1991</td><td>Usulan WWW, situs web pertama</td></tr>
+  <tr><td>1995 - 1999</td><td>HTML 2.0 sampai 4.01, lahirnya JavaScript dan CSS</td></tr>
+  <tr><td>2009 - 2014</td><td>ES5, HTML5 menjadi rekomendasi W3C</td></tr>
+  <tr><td>2015 - sekarang</td><td>ES6+, Flexbox dan Grid, Bootstrap 5, Tailwind CSS</td></tr>
+</table></div>
+          </section>
+
+          <section class="subbab" id="sub-1-3">
+            <h2>1.3 Komponen Dasar Web: HTML, CSS, dan JavaScript</h2>
+            <div class="penjelasan"><p>Ketiganya diibaratkan rumah: HTML sebagai kerangka, CSS sebagai cat dan dekorasi, dan JavaScript sebagai listrik yang membuat rumah hidup. Prinsip separation of concerns menganjurkan ketiganya ditulis di berkas terpisah.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Teknologi&lt;/th&gt;&lt;th&gt;Peran&lt;/th&gt;&lt;th&gt;Contoh Berkas&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Struktur dan makna konten&lt;/td&gt;&lt;td&gt;index.html&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;Tampilan, tata letak, animasi&lt;/td&gt;&lt;td&gt;css/style.css&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;JavaScript&lt;/td&gt;&lt;td&gt;Perilaku dan interaksi&lt;/td&gt;&lt;td&gt;js/main.js&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><table border="1">
+  <tr><th>Teknologi</th><th>Peran</th><th>Contoh Berkas</th></tr>
+  <tr><td>HTML</td><td>Struktur dan makna konten</td><td>index.html</td></tr>
+  <tr><td>CSS</td><td>Tampilan, tata letak, animasi</td><td>css/style.css</td></tr>
+  <tr><td>JavaScript</td><td>Perilaku dan interaksi</td><td>js/main.js</td></tr>
+</table></div>
+          </section>
+
+          <section class="subbab" id="sub-1-4">
+            <h2>1.4 Jenis-jenis Website (Statis vs Dinamis)</h2>
+            <div class="penjelasan"><p>Website statis menampilkan konten yang sama kepada semua pengunjung, sedangkan website dinamis menghasilkan konten berdasarkan data, pengguna, atau waktu. Halaman statis pun dapat terasa dinamis bila dilengkapi JavaScript.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Aspek&lt;/th&gt;&lt;th&gt;Statis&lt;/th&gt;&lt;th&gt;Dinamis&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Konten&lt;/td&gt;&lt;td&gt;Tetap, ditulis manual&lt;/td&gt;&lt;td&gt;Berubah sesuai data atau pengguna&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Contoh&lt;/td&gt;&lt;td&gt;Profil perusahaan, portofolio&lt;/td&gt;&lt;td&gt;Toko online, media sosial&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+          <div class="blok-label">Hasil / Ilustrasi</div>
+          <div class="demo-hasil"><table border="1">
+  <tr><th>Aspek</th><th>Statis</th><th>Dinamis</th></tr>
+  <tr><td>Konten</td><td>Tetap, ditulis manual</td><td>Berubah sesuai data atau pengguna</td></tr>
+  <tr><td>Contoh</td><td>Profil perusahaan, portofolio</td><td>Toko online, media sosial</td></tr>
+</table></div>
+          </section>
+
+          <section class="subbab" id="sub-1-5">
+            <h2>1.5 Tools dan Lingkungan Pengembangan Web</h2>
+            <div class="penjelasan"><p>Perangkat yang dibutuhkan sederhana: Visual Studio Code dengan ekstensi Live Server, browser (Chrome atau Firefox) beserta DevTools, Node.js dan npm bila memakai Tailwind CSS, serta Git untuk kolaborasi kelompok. Struktur folder yang rapi sejak awal memudahkan kerja kelompok.</p></div>
+            <div class="blok-label">Contoh Kode</div>
+            <pre class="kode"><code>webkita/
+|-- index.html
+|-- tentang.html
+|-- portofolio.html
+|-- blog.html
+|-- registrasi.html
+|-- materi/            (halaman per bab)
+|-- blog/              (detail artikel)
+|-- assets/
+    |-- css/   js/   img/   media/   vendor/</code></pre>
+          <div class="blok-label">Catatan</div>
+          <div class="demo-catatan">Contoh ini berupa struktur folder proyek, bukan kode yang ditampilkan di browser.</div>
+          </section>
+
+          <div class="nav-materi" aria-label="Navigasi antarbab">
+            <a href="index.html"><span class="arah">&larr; Materi sebelumnya</span><span class="judul">Ringkasan Materi</span></a>
+            <a class="next" href="bab-2.html"><span class="arah">Materi selanjutnya &rarr;</span><span class="judul">Bab 2 — HTML5: Struktur Dasar Web</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="../index.html">
+            <img src="../assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../materi/index.html">Materi</a></li>
+            <li><a href="../tentang.html">Tentang</a></li>
+            <li><a href="../portofolio.html">Portofolio</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/materi-index.js"></script>
+  <script src="../assets/js/materi.js"></script>
+</body>
+</html>

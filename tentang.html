@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentang WebKita — Hybrid Learning &amp; Portfolio Platform</title>
+  <meta name="description" content="Mengenal identitas, latar belakang akademik, tujuan, profil pengembang Kelompok 10, dan video presentasi WebKita.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="assets/img/logo-webkita.png">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/webkita.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg wk-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/img/logo-webkita.png" alt="" width="34" height="34">
+          <span>Web<em>Kita</em></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUtama">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1 wk-nav-pill mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="materi/index.html">Materi</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="tentang.html">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          </ul>
+          <div class="nav-cta-wrap">
+            <button type="button" class="theme-toggle" aria-label="Ganti ke Light Mode" aria-pressed="true">
+              <span class="icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="icon-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+            </button>
+            <a class="btn-nav-cta" href="registrasi.html">Registrasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-header">
+      <div class="container animasi-muncul">
+        <span class="page-eyebrow">Identitas &amp; Visi Platform</span>
+        <h1>Tentang <span class="serif-italic">WebKita</span></h1>
+        <p class="mb-0">Ruang belajar terbuka yang memadukan kurikulum Pemrograman Web terstruktur, literasi teknis, dan etalase karya rekayasa antarmuka.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <span class="section-kicker">Manifesto Produk</span>
+            <h2 class="section-title mb-3">Apa itu <span class="serif-italic">WebKita?</span></h2>
+            <p>WebKita adalah <strong>Hybrid Learning &amp; Portfolio Platform</strong>: website yang menggabungkan materi pembelajaran Pemrograman Web 1 dengan profil platform, artikel pendukung, dan showcase karya digital.</p>
+            <p class="text-muted-wk mb-4">Dirancang dengan arsitektur Multi-Page Application (MPA) statis yang ringan dan instan. Tanpa ketergantungan backend, basis data, maupun kunci akun—seluruh ilmu dan contoh kode dapat diakses secara terbuka oleh siapa saja.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tech-badge">HTML5 Semantik</span>
+              <span class="tech-badge">CSS3 Architecture</span>
+              <span class="tech-badge">JavaScript Vanilla ES6+</span>
+              <span class="tech-badge">Bootstrap 5 Grid</span>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="wk-card">
+              <div class="card-body-wk p-4 p-md-5">
+                <span class="tag-kategori mb-3">Latar Belakang Akademik</span>
+                <h3 class="h4 mb-3">Dari Eksplorasi Kelas Menuju Platform Terpadu</h3>
+                <p class="text-muted-wk mb-3">WebKita berawal dari project UTS mata kuliah Pemrograman Web 1 (Kelompok 10, Kelas 05TPLP024) berjudul <em>Hands-On Pemrograman Web 1: Dasar HTML5, CSS Frameworks, dan JavaScript Modern</em>, lalu dikembangkan secara menyeluruh menjadi project UAS.</p>
+                <p class="text-muted-wk mb-0">Materi pembelajaran bersumber dari <em>e-Tutorial Web Programming</em> (Tugas P19) yang disusun berdasarkan makalah UTS tersebut, kemudian disunting, diperkaya contoh interaktif, dan disajikan kembali dalam pengalaman visual WebKita.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Nilai Utama</span>
+          <h2 class="section-title">Tujuan dan <span class="serif-italic">Manfaat</span></h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                <h3 class="h5">Materi Terstruktur</h3>
+                <p class="small text-muted-wk mb-0">Menyediakan materi Pemrograman Web 1 dalam 8 bab &amp; 44 subbab dengan fitur pencarian instan.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                <h3 class="h5">Bacaan Pendukung</h3>
+                <p class="small text-muted-wk mb-0">Artikel teknologi bergaya editorial yang melengkapi konsep inti dan dikelompokkan per topik.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                <h3 class="h5">Showcase Karya</h3>
+                <p class="small text-muted-wk mb-0">Menampilkan evolusi project WebKita beserta karya eksperimen antarmuka tim pengembang.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="wk-card hoverable">
+              <div class="card-body-wk">
+                <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <h3 class="h5">Pengalaman Adaptif</h3>
+                <p class="small text-muted-wk mb-0">Responsif di seluruh ukuran layar dengan dukungan Dark Luxury Mode dan Light Mode.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengembang">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Arsitek di Balik Layar</span>
+          <h2 class="section-title">Tim <span class="serif-italic">Pengembang</span></h2>
+          <p class="section-sub mx-auto">Kolaborasi mahasiswa Teknik Informatika — Kelompok 10, Kelas 05TPLP024.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">AA</span>
+                  <img src="assets/img/tim/aizhia-azwan.jpg" alt="Foto Aizhia Azwan"></div>
+                <span class="team-role-pill">Direktur</span>
+                <h3 class="h5 mb-1">Aizhia Azwan</h3>
+                <p class="small text-muted-wk mb-2">Peran pada project UTS &amp; Koordinasi Kurikulum</p>
+                <p class="small mb-0 text-muted-wk">Teknik Informatika &bull; 05TPLP024 &mdash; Kelompok 10</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">AC</span>
+                  <img src="assets/img/tim/albert-cristian-dani.jpg" alt="Foto Albert Cristian Dani"></div>
+                <span class="team-role-pill">Lead Developer</span>
+                <h3 class="h5 mb-1">Albert Cristian Dani</h3>
+                <p class="small text-muted-wk mb-2">Peran pada project UTS &amp; Arsitektur Front-End</p>
+                <p class="small mb-0 text-muted-wk">Teknik Informatika &bull; 05TPLP024 &mdash; Kelompok 10</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="wk-card hoverable text-center">
+              <div class="card-body-wk py-4">
+                <div class="avatar"><span aria-hidden="true">DF</span>
+                  <img src="assets/img/tim/defandra-falerio-putra.jpg" alt="Foto Defandra Falerio Putra"></div>
+                <span class="team-role-pill">UI/UX Designer</span>
+                <h3 class="h5 mb-1">Defandra Falerio Putra</h3>
+                <p class="small text-muted-wk mb-2">Peran pada project UTS &amp; Sistem Visual</p>
+                <p class="small mb-0 text-muted-wk">Teknik Informatika &bull; 05TPLP024 &mdash; Kelompok 10</p>
+              </div>
+            </div>
+          </div>
+    </section>
+
+    <section class="section section-alt" id="video-presentasi">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Dokumentasi &amp; Demo</span>
+          <h2 class="section-title">Video <span class="serif-italic">Presentasi</span></h2>
+          <p class="section-sub mx-auto">Pemaparan konsep, arsitektur, dan demonstrasi fitur WebKita oleh tim pengembang.</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-9 reveal">
+            <!-- ====================================================================
+                 VIDEO PRESENTASI — BAGIAN YANG PERLU DIGANTI PENGGUNA
+                 1. Unggah video ke YouTube.
+                 2. Salin ID video (11 karakter setelah "v=" pada URL).
+                 3. Isi youtubeVideoId di berkas assets/js/config.js.
+                 Placeholder di bawah otomatis diganti dengan YouTube Embed.
+                 ==================================================================== -->
+            <div class="video-frame" id="videoPresentasi">
+              <div class="video-placeholder">
+                <div class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="5 3 19 12 5 21"/></svg></div>
+                <strong>Video presentasi belum tersedia</strong>
+                <span class="small">Placeholder &mdash; isi <code>youtubeVideoId</code> di <code>assets/js/config.js</code> untuk menayangkan YouTube Embed secara otomatis.</span>
+              </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wk-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <a class="brand text-decoration-none" href="index.html">
+            <img src="assets/img/logo-webkita.png" alt="" width="30" height="30">
+            <span>Web<em>Kita</em></span>
+          </a>
+          <p class="small text-muted-wk mt-2 mb-0">Hybrid Learning &amp; Portfolio Platform untuk penguasaan fundamental Pemrograman Web modern.</p>
+        </div>
+        <div class="col-md-7 d-flex justify-content-md-end">
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi/index.html">Materi</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="portofolio.html">Portofolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="registrasi.html">Registrasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-tahun">2026</span> WebKita &mdash; Kelompok 10 (05TPLP024). Hak cipta dilindungi.</span>
+        <span class="text-muted-wk">Dirancang dengan HTML5, CSS3 &amp; JavaScript Vanilla.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="tombolAtas" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/video.js"></script>
+</body>
+</html>
