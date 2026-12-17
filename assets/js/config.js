@@ -6,5 +6,5 @@
 //   Selama nilainya kosong (""), halaman Tentang menampilkan placeholder.
 // ---------------------------------------------------------------
 window.WEBKITA_CONFIG = {
-  youtubeVideoId: "" // <-- ISI ID VIDEO YOUTUBE DI SINI SETELAH VIDEO DIUNGGAH
+ youtubeVideoId: "x2U8ETKfIFU"// <-- ISI ID VIDEO YOUTUBE DI SINI SETELAH VIDEO DIUNGGAH
 };
