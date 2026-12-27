@@ -1,120 +1,171 @@
 # WebKita — Hybrid Learning & Portfolio Platform
 
-WebKita adalah website statis (Multi-Page Application) untuk belajar **Pemrograman Web 1** sekaligus menampilkan profil, portofolio, dan artikel pengembang. Project ini dikembangkan dari project UTS WebKita (Kelompok 10, Kelas 05TPLP024) dengan materi bersumber dari project P19 *e-Tutorial Web Programming*.
+WebKita is a static **Multi-Page Application (MPA)** designed for learning **Web Programming 1** fundamentals while showcasing technical articles and front-end interface projects. Built without backend servers, databases, or paid external CDNs, all learning modules, interactive search tools, and UI components run directly in the browser and work offline.
 
-- Tanpa backend, tanpa database, tanpa login.
-- Konten ditulis langsung di berkas HTML.
-- JavaScript dipakai untuk pencarian, filter, pergantian tema, dan validasi formulir.
+![WebKita Homepage Preview](assets/img/screenshots/webkita-homepage.png)
 
-## Teknologi
+---
 
-- HTML5, CSS3, JavaScript Vanilla (ES6+)
-- Bootstrap 5.3.3 (lokal, `assets/vendor/`) — grid, navbar, offcanvas, modal
-- CSS kustom `assets/css/webkita.css` — **Dark Luxury Design System** (`#080908` Obsidian Black, `#C6FF36` Electric Neon Lime, Ambient Aurora Glow, Glassmorphism, serta dukungan Dark/Light Mode)
-- Tipografi editorial lokal (`assets/fonts/`) — *Instrument Serif*, *Playfair Display*, *Plus Jakarta Sans*, dan *JetBrains Mono* (self-hosted `.woff2`, bekerja penuh secara offline)
-- Tidak ada library eksternal/CDN berbayar. (Satu-satunya sumber luar: embed YouTube, hanya aktif setelah ID video diisi.)
+## Problem and Purpose
 
-## Daftar halaman
+Beginners learning front-end web development often switch between scattered slide decks, disconnected code snippets, and static PDFs without seeing how semantic HTML5, modern CSS architecture, and vanilla JavaScript fit together in a cohesive product.
 
-| Halaman | Berkas |
-|---|---|
-| Beranda | `index.html` |
-| Materi Pembelajaran (ringkasan + pencarian) | `materi/index.html` |
-| Materi Bab 1–8 | `materi/bab-1.html` … `materi/bab-8.html` |
-| Tentang WebKita (profil + video presentasi) | `tentang.html` |
-| Portofolio | `portofolio.html` |
-| Blog / Artikel (daftar, kategori, pencarian) | `blog.html` |
-| Detail artikel | `blog/<nama-artikel>.html` |
-| Registrasi (formulir demonstrasi) | `registrasi.html` |
+**WebKita** addresses this by uniting three elements in a single lightweight static website:
+1. **Structured Curriculum:** 8 progressive chapters covering 44 subchapters with formatted code blocks and live rendered output examples.
+2. **Supporting Technical Articles:** 7 editorial-style articles explaining core web concepts and common beginner mistakes.
+3. **Project & Team Showcase:** A filterable portfolio gallery and transparent documentation of the student engineering team behind the platform.
 
-## Struktur folder
+---
+
+## Key Features
+
+Every feature below is implemented in vanilla HTML5, CSS3, and ES6+ JavaScript:
+
+- **8 Chapters & 44 Subchapters (`materi/`):** Structured Web Programming 1 curriculum with sticky chapter navigation, mobile offcanvas sidebar, and active section scroll-spy (`IntersectionObserver`).
+- **Instant Client-Side Curriculum Search (`assets/js/materi.js` & `materi-index.js`):** Keyword search across all 44 subchapters with relevance scoring and `<mark>` match highlighting—no backend required.
+- **Code Window Highlighting & Copy (`assets/js/main.js`):** Lightweight client-side syntax highlighting for HTML/CSS/JS examples paired with one-click clipboard copy buttons.
+- **Dark Luxury & Light Theme Switcher (`assets/js/theme-init.js` & `theme.js`):** Instant theme switching using Bootstrap `data-bs-theme` attributes and custom CSS tokens (`#080908` Obsidian Black and `#C6FF36` Electric Neon Lime in dark mode), preventing flash-of-unstyled-theme on load.
+- **Article Search & Category Filtering (`blog.html` & `assets/js/blog.js`):** Filter 7 educational articles dynamically by topic chip (`HTML`, `CSS`, `JavaScript`, `Dasar Web`, `Tips Belajar`) or live keyword input.
+- **Filterable Portfolio Gallery (`portofolio.html` & `assets/js/portofolio.js`):** Category filter (`Web`, `Aplikasi`, `Desain`) with a Bootstrap detail modal populated via `data-*` attributes.
+- **Client-Side Form Validation Demo (`registrasi.html` & `assets/js/registrasi.js`):** Demonstrates real-time accessible validation (`aria-invalid`, field-level feedback, blur/input states). Strictly a front-end demonstration—form inputs are neither transmitted to a server nor persisted in browser storage.
+- **Configurable Presentation Video (`tentang.html`, `assets/js/config.js`, `video.js`):** Automatically embeds a privacy-enhanced YouTube player (`youtube-nocookie.com`) when a valid 11-character `youtubeVideoId` is configured, falling back gracefully to a placeholder otherwise.
+- **Reduced-Motion & Accessibility Support:** Skip-to-content links, semantic landmarks, ARIA labels, and `prefers-reduced-motion` checks for scroll progress, parallax, and counter animations.
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Details |
+|---|---|---|
+| **Markup** | HTML5 | Semantic multi-page architecture (21 HTML documents) |
+| **Styling** | CSS3 + Bootstrap 5.3.3 | Custom design system in `assets/css/webkita.css` + self-hosted `bootstrap.min.css` |
+| **Interactivity** | Vanilla JavaScript (ES6+) | 10 modular scripts in `assets/js/`; `bootstrap.bundle.min.js` for navbar collapse, offcanvas, and modal |
+| **Typography** | Self-Hosted `.woff2` Fonts | *Instrument Serif*, *Playfair Display*, *Plus Jakarta Sans*, and *JetBrains Mono* (`assets/fonts/`) |
+
+---
+
+## Project Structure
 
 ```text
-webkita/
-├── index.html
-├── tentang.html
-├── portofolio.html
-├── blog.html
-├── registrasi.html
-├── materi/            # index.html + bab-1.html ... bab-8.html
-├── blog/              # satu berkas HTML per artikel
+WebKita/
+├── index.html                  # Homepage (Hero, 3-panel curriculum dashboard, stats, highlights)
+├── tentang.html                # Platform overview, academic background, team profiles, video embed
+├── portofolio.html             # Filterable project showcase with detail modal
+├── blog.html                   # Educational articles index with search and category chips
+├── registrasi.html             # Client-side form validation demonstration page
+├── materi/
+│   ├── index.html              # Curriculum overview and instant subchapter search
+│   └── bab-1.html ... bab-8.html  # 8 chapters (44 subchapters with code examples & live demos)
+├── blog/
+│   ├── dasar-dasar-pengembangan-website.html
+│   ├── dom-dan-event-javascript.html
+│   ├── flexbox-vs-grid.html
+│   ├── html-semantik-dan-aksesibilitas.html
+│   ├── kesalahan-umum-belajar-pemrograman-web.html
+│   ├── mengenal-struktur-website.html
+│   └── perbedaan-html-css-javascript.html
 ├── assets/
-│   ├── css/webkita.css
-│   ├── fonts/         # font lokal woff2 (Instrument Serif, Playfair, Plus Jakarta Sans, JetBrains Mono)
-│   ├── js/            # theme-init, theme, main, materi, materi-index, blog,
-│   │                  # portofolio, registrasi, video, config
-│   ├── img/           # logo, sampul, proyek/, tim/ (foto pengembang, opsional)
-│   ├── media/         # profil.mp4 / profil.webm (dipakai pada contoh materi 2.7)
-│   └── vendor/        # bootstrap.min.css, bootstrap.bundle.min.js
+│   ├── css/
+│   │   └── webkita.css         # Custom Dark Luxury & Light Mode design system
+│   ├── fonts/                  # Self-hosted .woff2 fonts + fonts.css
+│   ├── img/
+│   │   ├── logo-webkita.png / .svg
+│   │   ├── sampul.jpg
+│   │   ├── proyek/             # 6 learning showcase thumbnails
+│   │   ├── screenshots/        # Verified local application screenshot
+│   │   └── tim/                # Developer profile photos
+│   ├── js/
+│   │   ├── config.js           # YouTube presentation video ID configuration
+│   │   ├── theme-init.js       # Early theme initialization (prevents flash on load)
+│   │   ├── theme.js            # Dark / Light mode toggle controller
+│   │   ├── main.js             # Navbar state, scroll progress, reveal, code copy, counters
+│   │   ├── materi-index.js     # Client-side search index for all 44 subchapters
+│   │   ├── materi.js           # Search renderer, relevance scorer, sidebar scroll-spy
+│   │   ├── blog.js             # Article keyword search and category filter
+│   │   ├── portofolio.js       # Portfolio category filter and modal binder
+│   │   ├── registrasi.js       # Browser-only demonstration form validation
+│   │   └── video.js            # YouTube privacy-enhanced iframe loader
+│   ├── media/                  # Local HTML5 <video> demo assets used in Chapter 2
+│   └── vendor/                 # Self-hosted Bootstrap 5.3.3 CSS & JS bundle
 └── README.md
 ```
 
-## Menjalankan secara lokal
+---
 
-Cara paling mudah: buka `index.html` di browser (klik dua kali). Untuk perilaku yang sama dengan hosting, jalankan server statis dari folder `webkita/`:
+## Installation
+
+Because WebKita is a zero-build static website with all vendor assets self-hosted, no `npm install` or build step is required.
 
 ```bash
-# Python
+git clone https://github.com/albertgg1/WebKita.git
+cd WebKita
+```
+
+---
+
+## How to Run Locally
+
+For accurate relative-path routing and media playback across subpages, run any local static HTTP server from the repository root:
+
+### Option 1 — Python (Recommended)
+```bash
 python -m http.server 8080
-# atau Node.js
+```
+Then open `http://localhost:8080` in your browser.
+
+### Option 2 — Node.js (`serve`)
+```bash
 npx serve .
 ```
 
-lalu buka `http://localhost:8080`. VS Code + ekstensi *Live Server* juga dapat dipakai.
+### Option 3 — VS Code Live Server
+Open the `WebKita` folder in Visual Studio Code, right-click `index.html`, and select **Open with Live Server**.
 
-## Mengganti video presentasi
+*(Opening `index.html` directly from your file manager also works for basic browsing.)*
 
-Video belum tersedia, sehingga halaman **Tentang** menampilkan placeholder.
+---
 
-1. Unggah video ke YouTube.
-2. Salin ID video — 11 karakter setelah `v=` pada URL (`https://www.youtube.com/watch?v=ID_VIDEO`).
-3. Buka `assets/js/config.js` dan isi:
-   ```js
-   youtubeVideoId: "ID_VIDEO_ANDA"
-   ```
-4. Simpan. Placeholder otomatis diganti YouTube Embed (`youtube-nocookie.com`).
+## Configuration & Content Customization
 
-## Menambahkan foto pengembang
+- **Presentation Video (`assets/js/config.js`):** Update `youtubeVideoId` with an 11-character YouTube video ID (currently configured) or set it to `""` to show the fallback placeholder on `tentang.html`.
+- **Learning Modules (`materi/bab-1.html` – `bab-8.html`):** Edit `<section class="subbab" id="sub-N-M">` blocks directly, and keep `assets/js/materi-index.js` synchronized if subchapter titles or summaries change.
+- **Articles (`blog/` & `blog.html`):** Duplicate an existing HTML file in `blog/` and add a matching `.artikel-item` card in `blog.html` with `data-kategori` and `data-cari` attributes.
 
-Foto belum tersedia, sehingga ditampilkan inisial nama. Simpan foto (rasio 1:1) di `assets/img/tim/` dengan nama `aizhia-azwan.jpg`, `albert-cristian-dani.jpg`, `defandra-falerio-putra.jpg`, lalu pada `tentang.html` dan `portofolio.html` buka tanda komentar `<!-- FOTO (opsional) ... -->` pada kartu pengembang yang bersangkutan.
+---
 
-## Mengubah konten
+## Deployment Guide
 
-**Materi** — Edit langsung `materi/bab-N.html`. Setiap subbab adalah `<section class="subbab" id="sub-N-M">` berisi penjelasan, `<pre class="kode">` (contoh kode), dan `<div class="demo-hasil">` (hasil). Jika menambah/mengubah judul atau penjelasan subbab, perbarui juga `assets/js/materi-index.js` (indeks pencarian materi) dan daftar subbab pada sidebar di halaman bab tersebut.
+> **Current Deployment Status:** Verified running locally. This repository has **not yet been deployed** to a public hosting URL.
 
-**Artikel** — Salin salah satu berkas di `blog/` sebagai artikel baru dan ubah isinya. Lalu tambahkan kartu artikel di `blog.html` (salin satu blok `<div class="... artikel-item">`, ubah `data-kategori`, `data-cari`, tautan, judul, ringkasan). Kategori baru: tambahkan tombol `data-kategori-filter="NamaKategori"` di `blog.html`.
+Because the repository root already contains `index.html`, WebKita can be deployed without a build command on any static host:
 
-**Portofolio** — Tambah/ubah kartu `proyek-item` di `portofolio.html` (atribut `data-jenis`, `data-nama`, `data-deskripsi`, `data-foto`, `data-sumber`).
+### Option A — GitHub Pages
+1. Open the repository on GitHub and go to **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
 
-## Deployment: GitHub → Cloudflare Pages
-
-> Deployment belum dilakukan. Langkah berikut untuk dilakukan sendiri.
-
-1. **Buat repositori GitHub** dan unggah isi project. Disarankan `webkita/` menjadi root repositori (atau tetap di dalam subfolder, lihat langkah 3).
-   ```bash
-   cd webkita
-   git init
-   git add .
-   git commit -m "WebKita: versi awal"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repositori>.git
-   git push -u origin main
-   ```
-2. Di dashboard **Cloudflare** buka *Workers & Pages* → *Create* → *Pages* → *Connect to Git*, lalu pilih repositori tersebut.
-3. Konfigurasi build:
+### Option B — Cloudflare Pages
+1. Open the Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select `albertgg1/WebKita`.
+3. Use these build settings:
    - **Framework preset:** `None`
-   - **Build command:** *(kosongkan)*
-   - **Build output directory:** `/` (jika `webkita/` adalah root repositori) atau `webkita` (jika repositori berisi folder `UAS_WebKita` lengkap).
-4. Klik *Save and Deploy*. Setiap `git push` ke branch `main` akan men-deploy ulang otomatis.
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `/`
+4. Click **Save and Deploy**.
 
-Catatan:
-- Jangan memasukkan token, password, atau API key ke repositori.
-- Jangan unggah folder sumber (UTS/P19) bila tidak diperlukan; website ini tidak bergantung pada keduanya.
-- (Alternatif) GitHub Pages juga bisa dipakai untuk website statis ini; Cloudflare Pages adalah target yang dipilih pada PRD.
+---
 
-## Catatan konten
+## Current Development Status
 
-- Materi Bab 1–8 bersumber dari project P19 (44 subbab) dan telah disunting: koreksi contoh (mis. berkas audio contoh, rujukan deployment), penyesuaian warna ke palet WebKita, serta rujukan silang ke halaman WebKita.
-- Karya pembelajaran di Portofolio (Toko Kopi Nusantara s.d. Galeri Wisata) diambil dari data portofolio project UTS; gambarnya berupa tampilan/mockup. Mohon verifikasi sebelum presentasi.
-- Peran pengembang (Direktur, Lead Developer, UI/UX Designer) berasal dari project UTS.
-- Tanggal artikel memakai tanggal penulisan (16 Desember 2026).
+- **Status:** Completed academic capstone version (*UAS Pemrograman Web 1*).
+- All 21 HTML pages, search/filter scripts, theme switcher, and local assets have been verified locally with zero broken asset links or console errors.
+
+---
+
+## Team & Contributors
+
+Developed collaboratively by **Group 10 (Class 05TPLP024 — Informatics Engineering)** as an evolution of the midterm (*UTS*) WebKita project, incorporating edited curriculum materials from the P19 *e-Tutorial Web Programming* coursework:
+
+- **Aizhia Azwan** — Director & Curriculum Coordination
+- **Albert Cristian Dani** ([@albertgg1](https://github.com/albertgg1)) — Lead Developer & Front-End Architecture
+- **Defandra Falerio Putra** — UI/UX Designer & Visual System
